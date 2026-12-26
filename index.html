@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Oráculo Taoísta — Sincronía y Sabiduría Diaria</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
     content="Una aplicación web progresiva (PWA) de meditación y sincronía diaria. Explora 414 reflexiones de sabiduría taoísta y zen en español con soporte offline completo." />
   <meta name="keywords" content="oraculo taoista, oraculoqi, sabiduria taoista, sincronia, zen, meditacion, mindfulness, taoismo, lao tzu, zhuangzi, PWA, reflexion diaria, paz interior, calma" />
@@ -115,7 +115,11 @@
       --space-lg: 24px;
       --space-xl: 32px;
 
-      --bg-overlay: rgba(10, 9, 12, 0.4);
+      --bg-overlay: rgba(10, 9, 12, 0.82);
+      --chip-active: #b93a53;
+      --scrim: rgba(5, 4, 6, 0.6);
+      --title-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 20px 60px -15px rgba(0, 0, 0, 0.7);
       --ink-overlay: #f0e9d8;
 
       --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -144,7 +148,10 @@
       --border-thin: 1px solid rgba(45, 40, 51, 0.08);
       --border-ritual: 1px solid rgba(214, 77, 101, 0.15);
 
-      --bg-overlay: rgba(255, 255, 255, 0.6);
+      --bg-overlay: rgba(252, 246, 249, 0.9);
+      --scrim: rgba(252, 246, 249, 0.72);
+      --title-shadow: none;
+      --card-shadow: 0 1px 2px rgba(74, 65, 84, 0.08), 0 16px 40px -16px rgba(74, 65, 84, 0.28);
       --ink-overlay: #2d2833;
     }
 
@@ -172,7 +179,11 @@
       --border-thin: 2px solid rgba(0, 0, 0, 0.15);
       --border-ritual: 2px solid rgba(0, 0, 0, 0.8);
 
-      --bg-overlay: rgba(242, 242, 240, 0.8);
+      --bg-overlay: rgba(242, 242, 240, 0.92);
+      --chip-active: #b03225;
+      --scrim: rgba(242, 242, 240, 0.75);
+      --title-shadow: none;
+      --card-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
       --ink-overlay: #1a1a1a;
     }
 
@@ -291,7 +302,7 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--ink-primary);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      text-shadow: var(--title-shadow);
     }
 
     .sync-label {
@@ -498,7 +509,7 @@
       font-family: var(--font-ritual);
       font-size: 2.2rem;
       color: var(--accent-text);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      text-shadow: var(--title-shadow);
     }
 
     .close-btn {
@@ -524,10 +535,10 @@
 
     .codex-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
       gap: var(--space-xl);
       width: 100%;
-      max-width: 1100px;
+      max-width: 900px;
       margin-inline: auto;
       padding-bottom: calc(var(--space-xl) * 2);
     }
@@ -558,7 +569,7 @@
     }
 
     .codex-item-cat {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       color: var(--accent-text);
       letter-spacing: 0.1em;
@@ -652,7 +663,7 @@
       align-items: center;
       gap: 10px;
       padding: 12px 24px;
-      background: var(--ritual-red);
+      background: var(--chip-active);
       color: white;
       border-radius: 50px;
       text-decoration: none;
@@ -662,8 +673,8 @@
     }
 
     .support-btn:hover {
-      transform: scale(1.05);
-      background: var(--ritual-pink);
+      transform: scale(1.03);
+      filter: brightness(1.1);
     }
 
     /* ===== SKELETON SCREEN ===== */
@@ -950,7 +961,7 @@
 
     /* Codex: herramientas */
     .codex-tools {
-      width: 100%; max-width: 1100px; margin: 0 auto var(--space-lg);
+      width: 100%; max-width: 900px; margin: 0 auto var(--space-lg);
       display: flex; flex-direction: column; gap: var(--space-md);
     }
     .codex-tools-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
@@ -969,7 +980,7 @@
     }
     .ghost-btn { border-radius: var(--radius-panel); }
     .chip-btn:hover, .ghost-btn:hover { border-color: var(--ritual-pink); color: var(--accent-text); }
-    .chip-btn[aria-pressed="true"] { background: var(--ritual-red); border-color: var(--ritual-red); color: #fff; }
+    .chip-btn[aria-pressed="true"] { background: var(--chip-active); border-color: var(--chip-active); color: #fff; }
     .codex-count { color: var(--ink-muted); font-size: 0.8rem; margin-inline-start: auto; }
     .codex-no-results { grid-column: 1 / -1; text-align: center; color: var(--ink-secondary); padding: var(--space-xl) 0; }
 
@@ -1007,7 +1018,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: radial-gradient(circle at calc(100% - 60px) calc(100% - 60px), rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35) 60%);
+      background: var(--scrim);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       animation: scrimIn 0.2s ease-out both;
@@ -1017,7 +1028,6 @@
     /* El hover pegajoso en pantallas táctiles confunde: solo con puntero real */
     @media (hover: none) {
       .menu-opt-btn:hover { transform: none; }
-      .menu-opt-btn::after { display: none; }
       .codex-item:hover { transform: none; }
     }
 
@@ -1062,7 +1072,7 @@
     .note-label { font-size: 0.8rem; color: var(--ink-secondary); font-weight: 500; }
     .note-textarea {
       box-sizing: border-box; width: 100%; min-height: 88px; resize: vertical;
-      font: 400 0.95rem/1.5 var(--font-base); color: var(--ink-primary);
+      font: 400 1rem/1.5 var(--font-base); color: var(--ink-primary);
       background: var(--bg-secondary); border: var(--border-thin); border-radius: var(--radius-chip);
       padding: var(--space-sm);
     }
@@ -1073,8 +1083,8 @@
 
     /* ===== HISTORIAL DE DÍAS ===== */
     button.streak-badge { font: inherit; cursor: pointer; background: none; border: none; padding: 4px 6px; min-height: 24px; color: inherit; }
-    .codex-tabs { display: flex; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-sm); }
-    .days-view { padding: 0 var(--space-lg) var(--space-lg); max-width: 520px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .codex-tabs { display: flex; gap: var(--space-sm); width: 100%; max-width: 900px; margin: 0 auto var(--space-md); }
+    .days-view { padding: 0 0 var(--space-lg); max-width: 520px; width: 100%; margin: 0 auto; box-sizing: border-box; }
     .days-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
     .days-nav .ghost-btn { min-width: 44px; padding: 0; font-size: 1.2rem; }
     .days-nav .ghost-btn:disabled { opacity: 0.35; cursor: default; }
@@ -1130,6 +1140,40 @@
       .brand-title { font-size: 2rem; }
       .main-content { gap: var(--space-xl); }
       .app-header { gap: var(--space-md); }
+    }
+
+    /* ===== PULIDO VISUAL ===== */
+    html.modal-open { overflow: hidden; } /* el fondo no se desplaza tras el modal */
+    .modal-overlay {
+      overscroll-behavior: contain;
+      padding: calc(var(--space-lg) + env(safe-area-inset-top)) var(--space-lg) calc(var(--space-lg) + env(safe-area-inset-bottom));
+      box-sizing: border-box;
+    }
+    .modal-header { margin-bottom: var(--space-md); padding-bottom: var(--space-sm); }
+    .modal-title { margin: 0; font-weight: 500; font-size: 2rem; }
+    .info-content { line-height: 1.65; overflow-wrap: anywhere; }
+    .info-content h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: var(--space-xs); }
+    .info-content p { margin: 0 0 var(--space-sm); }
+    .codex-item-main { padding: var(--space-lg); padding-right: 60px; gap: var(--space-sm); }
+    .codex-list { gap: var(--space-md); }
+
+    /* En temas claros las estrellas se invierten a manchas oscuras: quedan como textura tenue */
+    [data-theme="light"] .galaxy-container,
+    [data-theme="sumi-e"] .galaxy-container { opacity: 0.16; }
+
+    /* Menú: cada icono lleva su nombre a la vista, también en táctil */
+    .floating-menu-container { bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); }
+    .menu-options { gap: 12px; }
+    .menu-opt-btn { background: var(--bg-secondary); }
+    .menu-opt-btn::after { display: block; right: 62px; font-size: 0.85rem; color: var(--ink-primary); background: var(--bg-secondary); }
+    .floating-menu-container.active .menu-opt-btn::after { opacity: 1; transform: none; transition-delay: 0s; }
+    .app-container {
+      padding-top: calc(var(--space-md) + env(safe-area-inset-top));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+    @media (max-height: 620px) {
+      .menu-options { gap: 6px; }
+      .menu-opt-btn { width: 46px; height: 46px; }
     }
   </style>
 </head>

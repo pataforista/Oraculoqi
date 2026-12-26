@@ -476,7 +476,14 @@ const Galaxy = React.memo(function Galaxy({ focal = GALAXY_FOCAL, rotation = GAL
   useEffect(() => {
     if (!activated || !ctnDom.current) return;
     const ctn = ctnDom.current;
-    const renderer = new Renderer({ alpha: transparent, premultipliedAlpha: false, dpr: isCoarsePointer() ? 0.6 : 1 });
+    let renderer;
+    try {
+      renderer = new Renderer({ alpha: transparent, premultipliedAlpha: false, dpr: isCoarsePointer() ? 0.6 : 1 });
+    } catch (err) {
+      // Sin WebGL el fondo es prescindible; el error no debe desmontar la app.
+      console.warn('Fondo animado no disponible:', err);
+      return;
+    }
     const gl = renderer.gl;
     if (transparent) {
       gl.enable(gl.BLEND);
@@ -667,6 +674,11 @@ const ElectricBorder = ({ children, color = '#c5a059', speed = 1, chaos = 0.12, 
 
     const draw = ts => {
       if (!mountedRef.current) return;
+      // ~30 fps bastan para este trazo y alivian los móviles modestos.
+      if (!reduceMotion && ts - lastFrameTimeRef.current < 30) {
+        animationRef.current = requestAnimationFrame(draw);
+        return;
+      }
       const dt = (ts - lastFrameTimeRef.current) / 1000;
       timeRef.current += dt * speed;
       lastFrameTimeRef.current = ts;
@@ -674,15 +686,15 @@ const ElectricBorder = ({ children, color = '#c5a059', speed = 1, chaos = 0.12, 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.scale(dpr, dpr);
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = getComputedStyle(canvas).color; // canvas no resuelve var(--…)
       ctx.lineWidth = 1;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      const left = 60, top = 60, bw = width - 120, bh = height - 120, rad = Math.min(borderRadius, Math.min(bw, bh) / 2), ap = 2 * (bw + bh) + 2 * Math.PI * rad, sc = Math.floor(ap / 2);
+      const left = 60, top = 60, bw = width - 120, bh = height - 120, rad = Math.min(borderRadius, Math.min(bw, bh) / 2), ap = 2 * (bw + bh) + 2 * Math.PI * rad, sc = Math.floor(ap / 3);
       ctx.beginPath();
       for (let i = 0; i <= sc; i++) {
-        const p = i / sc, pt = getRoundedRectPoint(p, left, top, bw, bh, rad), xN = octavedNoise(p * 8, 10, 1.6, 0.7, chaos, 10, timeRef.current, 0, 0), yN = octavedNoise(p * 8, 10, 1.6, 0.7, chaos, 10, timeRef.current, 1, 0);
+        const p = i / sc, pt = getRoundedRectPoint(p, left, top, bw, bh, rad), xN = octavedNoise(p * 8, 6, 1.6, 0.7, chaos, 10, timeRef.current, 0, 0), yN = octavedNoise(p * 8, 6, 1.6, 0.7, chaos, 10, timeRef.current, 1, 0);
         if (i === 0) ctx.moveTo(pt.x + xN * 60, pt.y + yN * 60);
         else ctx.lineTo(pt.x + xN * 60, pt.y + yN * 60);
       }
@@ -719,7 +731,7 @@ const ElectricBorder = ({ children, color = '#c5a059', speed = 1, chaos = 0.12, 
 
   return (
     <div ref={containerRef} className={`electric-border ${className ?? ''}`} style={{ '--electric-border-color': color, borderRadius, ...style }}>
-      <div className="eb-canvas-container"><canvas ref={canvasRef} className="eb-canvas" /></div>
+      <div className="eb-canvas-container"><canvas ref={canvasRef} className="eb-canvas" style={{ color }} /></div>
       <div className="eb-layers"><div className="eb-glow-1" /><div className="eb-glow-2" /><div className="eb-background-glow" /></div>
       <div className="eb-content">{children}</div>
     </div>
@@ -923,7 +935,7 @@ const WisdomCard = React.forwardRef(({ card }, ref) => {
     <div ref={wrapRef} className="pc-card-wrapper">
       <div className="pc-behind" style={{ '--behind-glow-size': '70%' }} />
       <div ref={shellRef} className="pc-card-shell">
-        <section className="pc-card" ref={ref}>
+        <section className="pc-card" ref={ref} tabIndex={-1} aria-label="Carta">
           <div className="pc-inside">
             <div className="pc-shine" /><div className="pc-glare" />
             <div className="pc-content">
@@ -972,6 +984,7 @@ function App() {
   const [history, setHistory] = useState(readHistory);
   const [notes, setNotes] = useState(readNotes);
   const [dailyCard, setDailyCard] = useState(null);
+  const [day, setDay] = useState(() => localDateKey());
   const [followUp, setFollowUp] = useState(null);
   const [followOpen, setFollowOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
@@ -984,7 +997,8 @@ function App() {
   const cardRef = useRef(null);
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
-  
+  const exitTimer = useRef(null);
+
   const mountedRef = useRef(true);
   useEffect(() => {
     mountedRef.current = true;
@@ -995,13 +1009,14 @@ function App() {
 
   const showToast = useCallback((msg) => {
     const id = Math.random().toString(36).substring(2, 9);
-    setToasts(prev => [...prev, { id, msg }].slice(-2));
+    const ms = Math.max(4000, msg.length * 90);
+    setToasts(prev => [...prev, { id, msg, ms }].slice(-2));
     // Más tiempo para mensajes largos (WCAG 2.2.1: el usuario debe poder leerlos).
     setTimeout(() => {
       if (mountedRef.current) {
         setToasts(prev => prev.filter(t => t.id !== id));
       }
-    }, Math.max(4000, msg.length * 90));
+    }, ms);
   }, []);
 
   useEffect(() => {
@@ -1020,13 +1035,43 @@ function App() {
 
   useEffect(() => {
     if (window.TAOISTA_DATASET) {
-      const deck = window.TAOISTA_DATASET.cards, today = localDateKey();
+      const deck = window.TAOISTA_DATASET.cards, today = day;
       const daily = dailyCardFor(deck, today);
       setDailyCard(daily);
       setCard(daily);
       setFollowUp(findFollowUp(history, notes, deck, today, readStorage('oraculoqi_followup_seen', '')));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [day]);
+
+  // Si la app sigue abierta tras medianoche, al volver a ella empieza el nuevo día.
+  useEffect(() => {
+    const onVisible = () => {
+      const now = localDateKey();
+      if (document.hidden || now === day) return;
+      clearTimeout(exitTimer.current);
+      setCardExiting(false);
+      setNoteOpen(false);
+      setFollowOpen(false);
+      setIsRevealed(false);
+      setDailyCard(null); // evita registrar la carta de ayer con la fecha de hoy
+      setHistMonth(now.slice(0, 7));
+      setDay(now);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', onVisible);
+    };
+  }, [day]);
+
+  // ?reveal=true solo vale para esta apertura (enlace del recordatorio).
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('reveal')) return;
+    url.searchParams.delete('reveal');
+    window.history.replaceState(null, '', url);
   }, []);
 
   // El dataset se depura entre versiones: sincroniza el Codex guardado con el catálogo vigente
@@ -1047,6 +1092,8 @@ function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content', getComputedStyle(document.documentElement).getPropertyValue('--bg-primary').trim());
     writeStorage('ritual_theme', theme);
   }, [theme]);
 
@@ -1083,9 +1130,9 @@ function App() {
 
   // Constancia amable: días con consulta en el mes en curso, sin castigar interrupciones.
   const monthDays = useMemo(() => {
-    const month = localDateKey().slice(0, 7);
+    const month = day.slice(0, 7);
     return Object.keys(history).filter(k => k.startsWith(month)).length;
-  }, [history]);
+  }, [history, day]);
 
   const dismissFollowUp = useCallback(() => {
     writeStorage('oraculoqi_followup_seen', localDateKey());
@@ -1093,19 +1140,25 @@ function App() {
     setFollowOpen(false);
   }, []);
 
-  const formattedDate = useMemo(() => new Date().toLocaleDateString(), []);
+  const formattedDate = useMemo(
+    () => new Date(`${day}T12:00:00`).toLocaleDateString('es', { day: 'numeric', month: 'long' }),
+    [day]
+  );
+
+  // La carta de hoy permanece oculta (también en título y menú) hasta desvelarla.
+  const cardVisible = Boolean(card) && (isRevealed || (dailyCard !== null && card.id !== dailyCard.id));
 
   useEffect(() => {
     if (showCodex) {
       document.title = "El Codex — Oráculo Taoísta";
     } else if (showInfo) {
       document.title = "Protocolo Erudito — Oráculo Taoísta";
-    } else if (card) {
+    } else if (card && cardVisible) {
       document.title = `Sincronía: ${categoryLabel(card.categoria).toLowerCase()} — Oráculo Taoísta`;
     } else {
       document.title = "Oráculo Taoísta";
     }
-  }, [card, showCodex, showInfo]);
+  }, [card, cardVisible, showCodex, showInfo]);
 
   const lastActiveElement = useRef(null);
   const codexRef = useRef(null);
@@ -1114,6 +1167,7 @@ function App() {
   useEffect(() => {
     if (showCodex || showInfo) {
       lastActiveElement.current = document.activeElement;
+      document.documentElement.classList.add('modal-open');
       setTimeout(() => {
         const modal = showCodex ? codexRef.current : infoRef.current;
         if (modal) {
@@ -1122,8 +1176,13 @@ function App() {
         }
       }, 50);
     } else {
-      if (lastActiveElement.current && typeof lastActiveElement.current.focus === 'function') {
-        lastActiveElement.current.focus();
+      document.documentElement.classList.remove('modal-open');
+      const prev = lastActiveElement.current;
+      lastActiveElement.current = null;
+      if (prev) {
+        // Los modales se abren desde el menú, que ya está cerrado: el foco vuelve a su botón.
+        const usable = prev.isConnected && prev !== document.body && !prev.closest('.menu-options');
+        (usable ? prev : document.querySelector('.menu-main-btn'))?.focus();
       }
     }
   }, [showCodex, showInfo]);
@@ -1208,26 +1267,29 @@ function App() {
   const refreshCard = useCallback((dir = 'left') => {
     if (!window.TAOISTA_DATASET) return;
     const deck = window.TAOISTA_DATASET.cards;
-    if (deck.length === 0) return;
+    if (deck.length === 0 || exitTimer.current) return;
 
     haptic('medium');
     setExitDir(dir);
     setCardExiting(true);
 
-    setTimeout(() => {
-      let newCard;
-      if (deck.length === 1) {
-        newCard = deck[0];
-      } else {
-        do {
-          newCard = deck[Math.floor(Math.random() * deck.length)];
-        } while (card && newCard.id === card.id);
-      }
-      setCard(newCard);
+    exitTimer.current = setTimeout(() => {
+      exitTimer.current = null;
+      // Sin repetir la actual ni adelantar la de hoy si aún no se ha desvelado.
+      const pool = deck.filter(c => c.id !== card?.id && (isRevealed || c.id !== dailyCard?.id));
+      setCard(pool.length ? pool[Math.floor(Math.random() * pool.length)] : deck[0]);
       setNoteOpen(false);
       setCardExiting(false);
     }, 300);
-  }, [card]);
+  }, [card, isRevealed, dailyCard]);
+
+  // Abre una carta guardada sin dar por consultada la de hoy, salvo que sea la misma.
+  const openCard = useCallback((c) => {
+    setCard(c);
+    setShowCodex(false);
+    setNoteOpen(false);
+    if (c.id === dailyCard?.id) setIsRevealed(true);
+  }, [dailyCard]);
 
   const backToToday = useCallback(() => {
     if (!dailyCard) return;
@@ -1280,6 +1342,7 @@ function App() {
       }
 
     } catch (e) {
+      if (e?.name === 'AbortError') return; // la persona cerró el panel de compartir
       console.error("Error al compartir imagen:", e);
       const dataText = {
         title: 'Oráculo Taoísta',
@@ -1297,6 +1360,7 @@ function App() {
           pulseCup();
         }
       } catch (err) {
+        if (err?.name === 'AbortError') return;
         console.error(err);
         showToast("Error al compartir sincronía");
       }
@@ -1335,7 +1399,7 @@ function App() {
         .filter(([id, n]) => byId.has(id) && typeof n?.text === 'string' && n.text.trim()) : [];
       const inHistory = data?.history && typeof data.history === 'object' ? Object.entries(data.history)
         .filter(([k, v]) => /^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'string') : [];
-      if (found.length === 0 && inNotes.length === 0) throw new Error('sin cartas válidas');
+      if (found.length === 0 && inNotes.length === 0 && inHistory.length === 0) throw new Error('sin cartas válidas');
       setFavorites(prev => {
         const have = new Set(prev.map(x => x.id));
         const fresh = found.filter(c => !have.has(c.id) && have.add(c.id));
@@ -1399,6 +1463,7 @@ function App() {
     setTimeout(() => {
       const cardEl = cardRef.current;
       if (cardEl) {
+        cardEl.focus({ preventScroll: true }); // el botón de desvelar ya no existe
         cardEl.classList.add('reveal-flash');
         setTimeout(() => cardEl.classList.remove('reveal-flash'), 800);
         cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1407,7 +1472,10 @@ function App() {
   };
 
   const handleTouchStart = useCallback((e) => {
-    if (!e.touches[0]) return;
+    if (!e.touches[0] || e.touches.length > 1 || e.target.closest?.('textarea, input')) {
+      touchStartX.current = null;
+      return;
+    }
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
   }, []);
@@ -1419,7 +1487,8 @@ function App() {
     const deltaY = Math.abs(touch.clientY - touchStartY.current);
     touchStartX.current = null;
     touchStartY.current = null;
-    if (Math.abs(deltaX) > 60 && deltaY < 100) {
+    if (window.getSelection?.()?.toString()) return; // seleccionar texto no es deslizar
+    if (Math.abs(deltaX) > 60 && deltaY < 60) {
       refreshCard(deltaX < 0 ? 'left' : 'right');
     }
   }, [refreshCard]);
@@ -1488,7 +1557,7 @@ function App() {
         )}
 
         <div className="card-stage">
-          {!isRevealed ? (
+          {!cardVisible ? (
             <div 
               className="card-placeholder" 
               role="button" 
@@ -1545,30 +1614,32 @@ function App() {
           aria-label="Menú de acciones" 
           title="Menú"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
         </button>
         <div className="menu-options" id="menu-options">
           <div style={{ position: 'relative' }}>
             <HeartBurst active={favBurst} />
-            <button className={`menu-opt-btn ${isFav ? 'is-fav' : ''}`} onClick={toggleFavorite} title="Favorito" aria-label={isFav ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={isFav} tabIndex={menuOpen ? 0 : -1}>
+            <button className={`menu-opt-btn ${isFav ? 'is-fav' : ''}`} onClick={toggleFavorite} title="Favorito" aria-label={isFav ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={isFav} disabled={!cardVisible} tabIndex={menuOpen ? 0 : -1}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
             </button>
           </div>
-          <button className="menu-opt-btn" onClick={shareCard} title="Compartir" aria-label="Compartir carta" tabIndex={menuOpen ? 0 : -1}>
+          <button className="menu-opt-btn" onClick={shareCard} title="Compartir" aria-label="Compartir carta" disabled={!cardVisible} tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
           </button>
           <button className="menu-opt-btn" onClick={cycleTheme} title="Tema" aria-label={`Cambiar tema (actual: ${theme === 'dark' ? 'oscuro' : theme === 'light' ? 'claro' : 'sumi-e'})`} tabIndex={menuOpen ? 0 : -1}>
-            {theme === 'dark' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>}
-            {theme === 'light' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
-            {theme === 'sumi-e' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>}
+            {theme === 'dark' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
+            {theme === 'light' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>}
+            {theme === 'sumi-e' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.5 3.5L11 13" /><path d="M11 13c-2.6-.4-4.6 1-5 3.6-.2 1.6-1 2.8-2.5 3.4 3.8 1.2 8 .4 8.8-3.2.3-1.500-.2-2.900-1.300-3.800z" /></svg>}
           </button>
-          <button className="menu-opt-btn" onClick={installApp} title={isInstalled ? 'Instalada' : 'Instalar app'} aria-label="Instalar aplicación" disabled={!installPrompt || isInstalled} tabIndex={menuOpen ? 0 : -1}>
+          {installPrompt && !isInstalled && (
+          <button className="menu-opt-btn" onClick={installApp} title="Instalar app" aria-label="Instalar aplicación" tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
           </button>
-          <button className="menu-opt-btn" onClick={() => setShowCodex(true)} title="Codex" aria-label="Abrir codex" tabIndex={menuOpen ? 0 : -1}>
+          )}
+          <button className="menu-opt-btn" onClick={() => { setMenuOpen(false); setShowCodex(true); }} title="Codex" aria-label="Abrir codex" tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16.5a2.5 2.5 0 0 0-2.5-2.5H6.5A2.5 2.5 0 0 0 4 19.5z" /></svg>
           </button>
-          <button className="menu-opt-btn" onClick={() => setShowInfo(true)} title="Info" aria-label="Ver información" tabIndex={menuOpen ? 0 : -1}>
+          <button className="menu-opt-btn" onClick={() => { setMenuOpen(false); setShowInfo(true); }} title="Info" aria-label="Ver información" tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
           </button>
           <button className={`menu-opt-btn ${cupPulse ? 'donation-pulse' : ''}`} onClick={openDonation} title="Apoyar" aria-label="Donar" tabIndex={menuOpen ? 0 : -1}>
@@ -1595,7 +1666,7 @@ function App() {
               deck={window.TAOISTA_DATASET?.cards ?? []}
               month={histMonth}
               setMonth={setHistMonth}
-              onOpen={(c) => { setCard(c); setShowCodex(false); setIsRevealed(true); setNoteOpen(false); }}
+              onOpen={openCard}
             />
           ) : (
           <>
@@ -1653,15 +1724,10 @@ function App() {
                 <div key={f.id} className="codex-item">
                   <button
                     className="codex-item-main"
-                    onClick={() => {
-                      const fresh = window.TAOISTA_DATASET?.cards.find(c => c.id === f.id) ?? f;
-                      setCard(fresh);
-                      setShowCodex(false);
-                      setIsRevealed(true);
-                    }}
+                    onClick={() => openCard(window.TAOISTA_DATASET?.cards.find(c => c.id === f.id) ?? f)}
                   >
                     <span className="codex-item-cat">{categoryLabel(f.categoria)}</span>
-                    <span className="codex-item-frase">"{f.frase}"</span>
+                    <span className="codex-item-frase">“{f.frase}”</span>
                     {notes[f.id]?.text && <span className="codex-item-note">✎ {notes[f.id].text.slice(0, 80)}{notes[f.id].text.length > 80 ? '…' : ''}</span>}
                   </button>
                   <button className="codex-item-remove" onClick={() => removeFavorite(f.id)} aria-label={`Quitar de favoritos: ${f.frase.slice(0, 40)}`}>&times;</button>
@@ -1708,7 +1774,7 @@ function App() {
       {/* Toasts Container */}
       <div className="toast-container" role="status" aria-live="polite">
         {toasts.map(t => (
-          <div key={t.id} className="toast-notification">
+          <div key={t.id} className="toast-notification" style={{ '--toast-ms': `${t.ms}ms` }}>
             <span aria-hidden="true">✧</span>
             <span>{t.msg}</span>
           </div>
