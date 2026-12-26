@@ -1044,6 +1044,9 @@
 
       .app-logo { animation: none; }
 
+      /* Solo aquí: el aviso flotante usa su retraso como duración */
+      .pc-content > *, .menu-opt-btn { animation-delay: 0s !important; }
+
       .codex-empty-icon { animation: none; }
     }
 
@@ -1177,8 +1180,17 @@
       .menu-options { gap: 6px; }
       .menu-opt-btn { width: 46px; height: 46px; }
     }
+    /* Teléfono en horizontal: seis opciones no caben en una columna */
+    @media (max-height: 430px) {
+      .floating-menu-container { align-items: flex-end; }
+      .menu-options { display: grid; grid-template-columns: repeat(2, auto); column-gap: 124px; row-gap: 12px; }
+    }
+    .reveal-hint { text-wrap: balance; }
+    @media (max-width: 360px) {
+      .pc-card .pc-wisdom-category { letter-spacing: 0.12em; }
+    }
   </style>
-  <script type="module" crossorigin src="/assets/index-C0xLziLH.js"></script>
+  <script type="module" crossorigin src="/assets/index-BCXABQZY.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-D7rv8Q1m.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-webgl-B4JkAj4o.js">
   <link rel="stylesheet" crossorigin href="/assets/index-jSPZ4LJF.css">

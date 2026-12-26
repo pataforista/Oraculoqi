@@ -27,9 +27,14 @@ export const sourceLabel = (nota) => {
   if (!n) return '';
   if (/^creaci[oó]n original/i.test(n)) return 'Creación original';
   if (/^basado en el marco act/i.test(n)) return 'Marco ACT · Hayes, Strosahl & Wilson';
-  let s = n.split(';')[0].split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡«])/)[0];
+  // El punto de una abreviatura (cf., cap.) no cierra la frase.
+  const guarded = n.replace(/\b(cf|caps?|vv|trad)\.\s+/gi, '$1.\u0001');
+  let s = guarded.split(';')[0].split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡«])/)[0].replaceAll('\u0001', ' ');
   s = s.replace(/«[^»]*»/g, '').replace(/\([^)]*[㐀-鿿][^)]*\)/g, '').replace(/[㐀-鿿]+/g, '');
+  // Restos que dejan las citas y los caracteres retirados: "()", "(Xian, )", " ,", ": (", "de (Hundun)".
+  s = s.replace(/[\s,:]+\)/g, ')').replace(/\(\s*\)/g, '').replace(/\bde\s+\(([^)]*)\)/g, 'de $1')
+    .replace(/:\s*(?=[(,])/g, ' ').replace(/\s+([,:.])/g, '$1');
   s = s.replace(/\s{2,}/g, ' ').replace(/[\s:,.\-]+$/, '').trim();
   if (!s) return '';
-  return s.length > 72 ? `${s.slice(0, 71).trimEnd()}…` : s;
+  return s.length > 120 ? `${s.slice(0, 119).trimEnd()}…` : s;
 };

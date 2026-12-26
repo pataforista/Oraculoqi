@@ -598,7 +598,7 @@ const Galaxy = React.memo(function Galaxy({ focal = GALAXY_FOCAL, rotation = GAL
     };
   }, [activated, focal, rotation, starSpeed, density, hueShift, disableAnimation, speed, mouseInteraction, glowIntensity, saturation, mouseRepulsion, twinkleIntensity, rotationSpeed, repulsionStrength, autoCenterRepulsion, transparent]);
 
-  return <div ref={ctnDom} className="galaxy-container" {...rest} />;
+  return <div ref={ctnDom} className="galaxy-container" aria-hidden="true" {...rest} />;
 });
 
 /* --- ELECTRIC BORDER COMPONENT --- */
@@ -1538,7 +1538,7 @@ function App() {
             <p className="sync-label">
               Sincronía · {formattedDate}
               {monthDays >= 2 && (
-                <button className="streak-badge" onClick={() => { setCodexTab('days'); setHistMonth(localDateKey().slice(0, 7)); setShowCodex(true); }} aria-label={`${monthDays} días con consulta este mes. Ver tus días`}>
+                <button className="streak-badge" onClick={() => { setCodexTab('days'); setHistMonth(localDateKey().slice(0, 7)); setShowCodex(true); }} aria-label={`${monthDays} días este mes. Ver tus días de consulta`}>
                   ✦ {monthDays} días este mes
                 </button>
               )}
@@ -1566,12 +1566,11 @@ function App() {
               className="card-placeholder" 
               role="button" 
               tabIndex={0} 
-              aria-label="Desvelar la carta del oráculo" 
               onClick={handleReveal}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleReveal(); } }}
             >
               <ElectricBorder color="var(--ritual-red)" speed={0.6} chaos={0.08} borderRadius={12}>
-                <div className="reveal-overlay"><span>Desvelar el Tao</span><small className="reveal-hint">Toca para recibir tu sincronía de hoy</small></div>
+                <div className="reveal-overlay"><span>Desvelar el Tao</span>{' '}<small className="reveal-hint">Toca para recibir tu sincronía de hoy</small></div>
               </ElectricBorder>
             </div>
           ) : (
@@ -1766,7 +1765,7 @@ function App() {
             <p>Los koans y las estratagemas son imágenes, no instrucciones. Si uno habla de golpes, cortes o batallas, busca lo que señala.</p>
             <p>Las invitaciones son ejercicios breves de reflexión. Adáptalas o déjalas pasar si hoy no te sirven. No sustituyen la atención médica ni psicológica; si el malestar es intenso o persiste, busca ayuda profesional.</p>
             <h3>Contacto</h3>
-            <p>Contacto y sugerencias: <a href="mailto:miniappsminisoluciones@gmail.com" style={{color: 'var(--accent-text)'}}>miniappsminisoluciones@gmail.com</a></p>
+            <p>Contacto y sugerencias: <a href="mailto:miniappsminisoluciones@gmail.com" style={{color: 'var(--accent-text)'}}>miniapps<wbr />minisoluciones<wbr />@gmail.com</a></p>
             <h3>Recordatorio diario</h3>
             <p>Añade un aviso a las 9:00 en tu calendario. Al tocarlo se abre directamente tu sincronía del día.</p>
             <div className="info-actions">
