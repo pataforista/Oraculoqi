@@ -84,3 +84,8 @@ Segundo recorte, de 376 a 350: creaciones originales o atribuciones sin localiza
 | TAO_0579 | TAO_0038 |
 | TAO_0244 | TAO_0027 |
 | TAO_0566 | TAO_0285 |
+
+## Orden de la carta del día
+
+La carta diaria ya no sale de un hash de la fecha: ese cálculo daba casi siempre la carta siguiente del archivo (317 de 365 días en 2027), repetía categoría uno de cada tres días y dejaba 68 cartas sin aparecer en el año.
+Ahora `src/daily.js` baraja el mazo con semilla fija y lo recorre completo: sin repeticiones en 350 días y sin dos días seguidos de la misma categoría. Si cambia el número de cartas, cambia el orden a partir de ese día.

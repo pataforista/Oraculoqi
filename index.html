@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet">
 
   <link rel="manifest" href="manifest.webmanifest">
@@ -96,7 +96,7 @@
 
       --font-base: "Inter", system-ui, -apple-system, sans-serif;
       --font-ritual: "EB Garamond", serif;
-      --font-mono: "JetBrains Mono", monospace;
+      --font-mono: monospace;
 
       --font-line-height: 1.6;
       --radius-panel: 12px;
@@ -1046,7 +1046,7 @@
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
       gap: var(--space-sm); margin-top: var(--space-md);
     }
-    .card-actions .btn-refresh { margin-top: 0; }
+    .card-actions .btn-refresh { margin-top: 0; flex: 1 1 100%; max-width: 420px; }
     .card-actions .ghost-btn { flex: 0 1 auto; }
     .card-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); flex: 1 1 100%; max-width: 420px; }
     .card-actions .tool-btn {

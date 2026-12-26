@@ -11,6 +11,7 @@ export default defineConfig({
       manifest: false, // Ya tienes manifest.webmanifest
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+        globIgnores: ['og-image.png'], // solo la leen las redes al compartir el enlace
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
