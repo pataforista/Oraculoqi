@@ -162,23 +162,17 @@ function cargarCatalogo() {
 const CAT = cargarCatalogo();
 const LINAJES_VALIDOS = CAT ? CAT.linaje : new Set(LINAJES_FALLBACK);
 
-// Grupos de categorías que deberían unificarse.
-const SINONIMOS_CATEGORIA = [
-  // El primer elemento es la forma canónica (nombres de procesos ACT; Hayes et al., 2012).
-  ['yo_contexto', 'self_como_contexto', 'observador'],
-  ['valores', 'direccion'],
-  ['lenguaje_y_realidad', 'lenguaje'],
-  ['accion_comprometida', 'accion'],
-];
+// Con 12 categorías canónicas no quedan sinónimos por unificar (E302 rechaza las demás).
+const SINONIMOS_CATEGORIA = [];
 
 // Coherencia proceso ACT ↔ práctica.
 const ACT_KEYWORDS = {
-  defusion: ['gracias, mente', 'estoy teniendo el pensamiento', 'etiqueta', 'nota', 'radio', 'hoja', 'comentario', 'observa', 'estoy notando', 'nombra', 'pasajero'],
-  accion_comprometida: ['haz', 'da un paso', 'da hoy un paso', 'paso', 'envía', 'llama', 'escribe', 'actúa', 'repetición', 'elige', 'empieza', 'ejecuta', 'decisión', 'convierte', 'camina', 'interrumpe', 'cambia'],
-  valores: ['valor', 'dirección', 'rumbo', 'elige', 'brújula', 'acción', 'paso', 'miedo', 'valdría', 'claridad', 'repetición'],
-  yo_contexto: ['observa', 'nota', 'espacio', 'testigo', 'sostén', 'contexto', 'ola', 'nube', 'mira', 'repite', 'recuérdate', 'visualiza', 'descríbelo', 'respiración', 'quién', 'dónde', 'pasa en mí', 'deja que', 'tablero', 'etiqueta', 'historia', 'deja pasar', 'intervalo', 'acción', 'cambia', 'elige', 'detecta'],
-  aceptacion: ['permite', 'deja', 'nombra', 'sostén', 'invita', 'acepta', 'respira', 'esto es', 'puedo vivir', 'no lo entiendo', 'no busques', 'contacto', 'escribe', 'lista', 'localiza', 'adelante', 'sin intentar'],
-  momento_presente: ['nota', 'observa', 'escucha', 'sensa', 'registra', 'aquí', 'bebe', 'cuida', 'nombra', 'atención', 'gesto', 'camina', 'mira'],
+  mente_lenguaje: ['gracias, mente', 'estoy teniendo el pensamiento', 'etiqueta', 'nota', 'radio', 'hoja', 'comentario', 'observa', 'estoy notando', 'nombra', 'pasajero'],
+  accion_constancia: ['haz', 'da un paso', 'da hoy un paso', 'paso', 'envía', 'llama', 'escribe', 'actúa', 'repetición', 'elige', 'empieza', 'ejecuta', 'decisión', 'convierte', 'camina', 'interrumpe', 'cambia'],
+  valores_direccion: ['valor', 'dirección', 'rumbo', 'elige', 'brújula', 'acción', 'paso', 'miedo', 'valdría', 'claridad', 'repetición'],
+  observador: ['observa', 'nota', 'espacio', 'testigo', 'sostén', 'contexto', 'ola', 'nube', 'mira', 'repite', 'recuérdate', 'visualiza', 'descríbelo', 'respiración', 'quién', 'dónde', 'pasa en mí', 'deja que', 'tablero', 'etiqueta', 'historia', 'deja pasar', 'intervalo', 'acción', 'cambia', 'elige', 'detecta'],
+  aceptacion_malestar: ['permite', 'deja', 'nombra', 'sostén', 'invita', 'acepta', 'respira', 'esto es', 'puedo vivir', 'no lo entiendo', 'no busques', 'contacto', 'escribe', 'lista', 'localiza', 'adelante', 'sin intentar'],
+  presencia_atencion: ['nota', 'observa', 'escucha', 'sensa', 'registra', 'aquí', 'bebe', 'cuida', 'nombra', 'atención', 'gesto', 'camina', 'mira'],
 };
 
 const CAMPOS_REQ = ['id', 'frase', 'interpretacion', 'practica_hoy', 'categoria', 'linaje', 'nota_editorial'];
@@ -245,7 +239,7 @@ function validar(ds) {
     return;
   }
 
-  const idsVistos = new Map();
+  const idsVistos = new Map((ds.retiradas ?? []).map((c) => [c.id, 'retiradas']));
   const frasesVistas = new Map();
   const tokenCache = [];
 
@@ -381,7 +375,8 @@ function validar(ds) {
     if (ACT_KEYWORDS[cat]) {
       const p = norm(pract);
       if (!ACT_KEYWORDS[cat].some((k) => p.includes(norm(k))))
-        add('warn', 'W304', c, 'practica_hoy', `La práctica no corresponde al proceso ACT "${cat}".`,
+        // Informativo: las 12 categorías reúnen cartas ACT y contemplativas; la palabra clave solo orienta.
+        add('info', 'W304', c, 'practica_hoy', `La práctica no corresponde al proceso ACT "${cat}".`,
           { sugerencia: 'Alinear categoría y ejercicio (defusión ≠ acción comprometida ≠ valores).' });
     }
 
@@ -392,6 +387,10 @@ function validar(ds) {
       add('warn', 'W401', c, 'frase', `Frase con más de ${LIMITES.frasePalabras} palabras: pierde el golpe.`);
     if (interp.length > LIMITES.interpretacion)
       add('warn', 'W402', c, 'interpretacion', `Interpretación larga (${interp.length}). Máx. 2 oraciones.`);
+    const oraciones = (interp.match(/[.!?…](?=[»)]*(?:\s|$))/g) ?? []).length;
+    const palabras = interp.trim().split(/\s+/).length;
+    if (oraciones !== 2 || palabras > 45)
+      add('warn', 'W406', c, 'interpretacion', `Debe tener 2 oraciones y máx. 45 palabras (tiene ${oraciones} y ${palabras}).`);
     if (pract.length > LIMITES.practica)
       add('warn', 'W403', c, 'practica_hoy', `Práctica larga (${pract.length}). Debe ser micro-acción < 2 min.`);
 
@@ -460,7 +459,7 @@ const RULES = {
   W301: 'Linaje fuera de taxonomía', W302: 'Categoría inválida o sinónima',
   W303: 'Desalineación fuente↔linaje', W304: 'Práctica incoherente con proceso ACT',
   W401: 'Frase demasiado larga', W402: 'Interpretación larga', W403: 'Práctica larga',
-  W404: 'Frase duplicada', W405: 'Casi-duplicada', W501: 'Higiene de formato (autocorregible)',
+  W404: 'Frase duplicada', W405: 'Casi-duplicada', W406: 'Interpretación fuera de estándar', W501: 'Higiene de formato (autocorregible)',
 };
 
 function reportar(total) {

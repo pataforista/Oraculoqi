@@ -4,7 +4,6 @@
     max-width: clamp(320px, 92vw, 600px);
     margin: 0 auto;
     perspective: 2000px;
-    user-select: none;
 }
 
 .pc-behind {
@@ -30,6 +29,8 @@
     will-change: transform;
 }
 
+.pc-card:focus { outline: none; }
+
 .pc-card {
     position: relative;
     width: 100%;
@@ -38,9 +39,7 @@
     overflow: hidden;
     background: var(--bg-panel);
     border: var(--border-thin);
-    box-shadow:
-        0 10px 30px -10px rgba(0, 0, 0, 0.5),
-        0 20px 60px -15px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--card-shadow);
     transition: background var(--transition-slow), border var(--transition-slow);
     display: flex;
     flex-direction: column;
@@ -194,7 +193,7 @@
 @media (max-height: 820px) {
     .pc-card { min-height: 0; }
     .pc-inside { padding-top: var(--space-md, 16px); padding-bottom: var(--space-md, 16px); }
-    .pc-content { gap: var(--space-sm, 10px); }
+    .pc-content { gap: 14px; }
     .pc-practica { margin-top: var(--space-sm, 8px); }
 }
 
@@ -230,7 +229,7 @@
     }
 
     .pc-practica .pc-practica-label {
-        font-size: 0.6rem;
+        font-size: 0.7rem;
     }
 
     .pc-practica p {
@@ -249,7 +248,7 @@
     /* Add breathing room at bottom */
     padding-right: var(--space-xs);
     /* Add breathing room at right */
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: var(--border-thin);
 }
 
 .pc-card-logo {
@@ -273,7 +272,7 @@
 /* --- TOAST NOTIFICATIONS --- */
 .toast-container {
     position: fixed;
-    top: 24px;
+    bottom: calc(88px + env(safe-area-inset-bottom)); /* abajo: no tapa títulos ni el botón de cerrar */
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
@@ -296,20 +295,20 @@
     border-radius: 30px;
     font-size: 0.88rem;
     font-family: var(--font-base);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--card-shadow);
     display: flex;
     align-items: center;
     gap: 8px;
     pointer-events: auto;
     animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
-               toastOut 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) 3.6s forwards;
+               toastOut 0.4s cubic-bezier(0.6, -0.28, 0.735, 0.045) calc(var(--toast-ms, 4000ms) - 400ms) forwards;
     max-width: min(90vw, 480px);
 }
 
 @keyframes toastIn {
     from {
         opacity: 0;
-        transform: translateY(-20px) scale(0.9);
+        transform: translateY(20px) scale(0.9);
     }
     to {
         opacity: 1;
@@ -324,7 +323,7 @@
     }
     to {
         opacity: 0;
-        transform: translateY(-20px) scale(0.9);
+        transform: translateY(20px) scale(0.9);
     }
 }
 
@@ -491,6 +490,6 @@
 .info-modal-version {
     margin-top: 40px;
     text-align: center;
-    opacity: 0.3;
+    color: var(--ink-muted);
     font-size: 0.8rem;
 }

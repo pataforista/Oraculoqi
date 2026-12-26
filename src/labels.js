@@ -1,15 +1,17 @@
 // Etiquetas visibles: los identificadores de categoría son slugs sin tildes.
 const CATEGORY_LABELS = {
-  accion_comprometida: 'Acción comprometida', aceptacion: 'Aceptación', asimetria: 'Asimetría',
-  atencion: 'Atención', autorregulacion: 'Autorregulación', compasion: 'Compasión',
-  comunicacion: 'Comunicación', defusion: 'Defusión', dialogo_interno: 'Diálogo interno',
-  discriminacion: 'Discriminación', eleccion: 'Elección', energia: 'Energía',
-  evitacion_experiencial: 'Evitación experiencial', experiencia_directa: 'Experiencia directa',
-  habitos: 'Hábitos', lenguaje_y_realidad: 'Lenguaje y realidad', limites: 'Límites',
-  momento_presente: 'Momento presente', no_dualidad: 'No dualidad', no_saber: 'No saber',
-  ontologia: 'Ontología', practica: 'Práctica', priorizacion: 'Priorización',
-  regulacion: 'Regulación', relacion_consigo: 'Relación consigo', saturacion: 'Saturación',
-  wu_wei: 'Wu wei', yo_contexto: 'Yo como contexto'
+  presencia_atencion: 'Presencia y atención',
+  aceptacion_malestar: 'Aceptación y malestar',
+  mente_lenguaje: 'Mente y lenguaje',
+  observador: 'El observador',
+  valores_direccion: 'Valores y dirección',
+  accion_constancia: 'Acción y constancia',
+  regulacion_autocuidado: 'Regulación y autocuidado',
+  control_fluidez: 'Control y fluidez',
+  apego_impermanencia: 'Apego e impermanencia',
+  discernimiento_no_saber: 'Discernimiento y no saber',
+  humildad_ego: 'Humildad y ego',
+  vinculos_limites: 'Vínculos y límites'
 };
 
 export const categoryLabel = (slug) => {
@@ -25,9 +27,14 @@ export const sourceLabel = (nota) => {
   if (!n) return '';
   if (/^creaci[oó]n original/i.test(n)) return 'Creación original';
   if (/^basado en el marco act/i.test(n)) return 'Marco ACT · Hayes, Strosahl & Wilson';
-  let s = n.split(';')[0].split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡«])/)[0];
+  // El punto de una abreviatura (cf., cap.) no cierra la frase.
+  const guarded = n.replace(/\b(cf|caps?|vv|trad)\.\s+/gi, '$1.\u0001');
+  let s = guarded.split(';')[0].split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡«])/)[0].replaceAll('\u0001', ' ');
   s = s.replace(/«[^»]*»/g, '').replace(/\([^)]*[㐀-鿿][^)]*\)/g, '').replace(/[㐀-鿿]+/g, '');
+  // Restos que dejan las citas y los caracteres retirados: "()", "(Xian, )", " ,", ": (", "de (Hundun)".
+  s = s.replace(/[\s,:]+\)/g, ')').replace(/\(\s*\)/g, '').replace(/\bde\s+\(([^)]*)\)/g, 'de $1')
+    .replace(/:\s*(?=[(,])/g, ' ').replace(/\s+([,:.])/g, '$1');
   s = s.replace(/\s{2,}/g, ' ').replace(/[\s:,.\-]+$/, '').trim();
   if (!s) return '';
-  return s.length > 72 ? `${s.slice(0, 71).trimEnd()}…` : s;
+  return s.length > 120 ? `${s.slice(0, 119).trimEnd()}…` : s;
 };

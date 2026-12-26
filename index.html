@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <title>Oráculo Taoísta — Sincronía y Sabiduría Diaria</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
-    content="Una aplicación web progresiva (PWA) de meditación y sincronía diaria. Explora 414 reflexiones de sabiduría taoísta y zen en español con soporte offline completo." />
+    content="Una aplicación web progresiva (PWA) de meditación y sincronía diaria. Explora 350 reflexiones de sabiduría taoísta y zen en español con soporte offline completo." />
   <meta name="keywords" content="oraculo taoista, oraculoqi, sabiduria taoista, sincronia, zen, meditacion, mindfulness, taoismo, lao tzu, zhuangzi, PWA, reflexion diaria, paz interior, calma" />
   <meta name="author" content="Herramente" />
   
@@ -20,14 +20,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://oraculo-taoista.pages.dev/" />
   <meta property="og:title" content="Oráculo Taoísta — Sincronía y Sabiduría Diaria" />
-  <meta property="og:description" content="Explora 414 reflexiones de meditación diaria de forma offline. Sincronía, calma y presencia en tu día a día." />
+  <meta property="og:description" content="Explora 350 reflexiones de meditación diaria de forma offline. Sincronía, calma y presencia en tu día a día." />
   <meta property="og:image" content="https://oraculo-taoista.pages.dev/og-image.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary" />
   <meta property="twitter:url" content="https://oraculo-taoista.pages.dev/" />
   <meta property="twitter:title" content="Oráculo Taoísta — Sincronía y Sabiduría Diaria" />
-  <meta property="twitter:description" content="Explora 414 reflexiones de meditación diaria de forma offline. Sincronía, calma y presencia en tu día a día." />
+  <meta property="twitter:description" content="Explora 350 reflexiones de meditación diaria de forma offline. Sincronía, calma y presencia en tu día a día." />
   <meta property="twitter:image" content="https://oraculo-taoista.pages.dev/og-image.png" />
 
   <!-- Structured Data (JSON-LD) -->
@@ -38,7 +38,7 @@
       "name": "Oráculo Taoísta",
       "alternateName": "Oraculoqi",
       "url": "https://oraculo-taoista.pages.dev/",
-      "description": "Una aplicación web progresiva (PWA) de meditación y sincronía diaria que ofrece 414 reflexiones de sabiduría taoísta y zen en español con modo offline completo.",
+      "description": "Una aplicación web progresiva (PWA) de meditación y sincronía diaria que ofrece 350 reflexiones de sabiduría taoísta y zen en español con modo offline completo.",
       "applicationCategory": "HealthApplication, Lifestyle, Meditación, Espiritualidad",
       "operatingSystem": "All",
       "author": {
@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet">
 
   <link rel="manifest" href="manifest.webmanifest">
@@ -96,7 +96,7 @@
 
       --font-base: "Inter", system-ui, -apple-system, sans-serif;
       --font-ritual: "EB Garamond", serif;
-      --font-mono: "JetBrains Mono", monospace;
+      --font-mono: monospace;
 
       --font-line-height: 1.6;
       --radius-panel: 12px;
@@ -115,7 +115,11 @@
       --space-lg: 24px;
       --space-xl: 32px;
 
-      --bg-overlay: rgba(10, 9, 12, 0.4);
+      --bg-overlay: rgba(10, 9, 12, 0.82);
+      --chip-active: #b93a53;
+      --scrim: rgba(5, 4, 6, 0.6);
+      --title-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 20px 60px -15px rgba(0, 0, 0, 0.7);
       --ink-overlay: #f0e9d8;
 
       --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -144,7 +148,10 @@
       --border-thin: 1px solid rgba(45, 40, 51, 0.08);
       --border-ritual: 1px solid rgba(214, 77, 101, 0.15);
 
-      --bg-overlay: rgba(255, 255, 255, 0.6);
+      --bg-overlay: rgba(252, 246, 249, 0.9);
+      --scrim: rgba(252, 246, 249, 0.72);
+      --title-shadow: none;
+      --card-shadow: 0 1px 2px rgba(74, 65, 84, 0.08), 0 16px 40px -16px rgba(74, 65, 84, 0.28);
       --ink-overlay: #2d2833;
     }
 
@@ -172,7 +179,11 @@
       --border-thin: 2px solid rgba(0, 0, 0, 0.15);
       --border-ritual: 2px solid rgba(0, 0, 0, 0.8);
 
-      --bg-overlay: rgba(242, 242, 240, 0.8);
+      --bg-overlay: rgba(242, 242, 240, 0.92);
+      --chip-active: #b03225;
+      --scrim: rgba(242, 242, 240, 0.75);
+      --title-shadow: none;
+      --card-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
       --ink-overlay: #1a1a1a;
     }
 
@@ -291,7 +302,7 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--ink-primary);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      text-shadow: var(--title-shadow);
     }
 
     .sync-label {
@@ -361,7 +372,9 @@
       align-items: center;
       gap: var(--space-md);
       padding: 10px;
+      pointer-events: none; /* su caja llega más arriba que el botón y tapaba las acciones de la carta */
     }
+    .menu-main-btn { pointer-events: auto; }
 
     .menu-main-btn {
       width: 56px;
@@ -498,7 +511,7 @@
       font-family: var(--font-ritual);
       font-size: 2.2rem;
       color: var(--accent-text);
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      text-shadow: var(--title-shadow);
     }
 
     .close-btn {
@@ -524,10 +537,10 @@
 
     .codex-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
       gap: var(--space-xl);
       width: 100%;
-      max-width: 1100px;
+      max-width: 900px;
       margin-inline: auto;
       padding-bottom: calc(var(--space-xl) * 2);
     }
@@ -558,7 +571,7 @@
     }
 
     .codex-item-cat {
-      font-size: 0.65rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       color: var(--accent-text);
       letter-spacing: 0.1em;
@@ -652,7 +665,7 @@
       align-items: center;
       gap: 10px;
       padding: 12px 24px;
-      background: var(--ritual-red);
+      background: var(--chip-active);
       color: white;
       border-radius: 50px;
       text-decoration: none;
@@ -662,8 +675,8 @@
     }
 
     .support-btn:hover {
-      transform: scale(1.05);
-      background: var(--ritual-pink);
+      transform: scale(1.03);
+      filter: brightness(1.1);
     }
 
     /* ===== SKELETON SCREEN ===== */
@@ -902,17 +915,6 @@
       animation: themeFlash 0.4s ease-out forwards;
     }
 
-    /* ===== MENU MAIN BUTTON ROTATION ===== */
-    .floating-menu-container.active .menu-main-btn svg {
-      transform: rotate(45deg);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .menu-main-btn svg {
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-
     /* ===== MEJORAS v1.3 ===== */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -950,7 +952,7 @@
 
     /* Codex: herramientas */
     .codex-tools {
-      width: 100%; max-width: 1100px; margin: 0 auto var(--space-lg);
+      width: 100%; max-width: 900px; margin: 0 auto var(--space-lg);
       display: flex; flex-direction: column; gap: var(--space-md);
     }
     .codex-tools-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
@@ -969,7 +971,7 @@
     }
     .ghost-btn { border-radius: var(--radius-panel); }
     .chip-btn:hover, .ghost-btn:hover { border-color: var(--ritual-pink); color: var(--accent-text); }
-    .chip-btn[aria-pressed="true"] { background: var(--ritual-red); border-color: var(--ritual-red); color: #fff; }
+    .chip-btn[aria-pressed="true"] { background: var(--chip-active); border-color: var(--chip-active); color: #fff; }
     .codex-count { color: var(--ink-muted); font-size: 0.8rem; margin-inline-start: auto; }
     .codex-no-results { grid-column: 1 / -1; text-align: center; color: var(--ink-secondary); padding: var(--space-xl) 0; }
 
@@ -1007,7 +1009,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: radial-gradient(circle at calc(100% - 60px) calc(100% - 60px), rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35) 60%);
+      background: var(--scrim);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       animation: scrimIn 0.2s ease-out both;
@@ -1017,7 +1019,6 @@
     /* El hover pegajoso en pantallas táctiles confunde: solo con puntero real */
     @media (hover: none) {
       .menu-opt-btn:hover { transform: none; }
-      .menu-opt-btn::after { display: none; }
       .codex-item:hover { transform: none; }
     }
 
@@ -1034,6 +1035,9 @@
 
       .app-logo { animation: none; }
 
+      /* Solo aquí: el aviso flotante usa su retraso como duración */
+      .pc-content > *, .menu-opt-btn { animation-delay: 0s !important; }
+
       .codex-empty-icon { animation: none; }
     }
 
@@ -1042,8 +1046,38 @@
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
       gap: var(--space-sm); margin-top: var(--space-md);
     }
-    .card-actions .btn-refresh { margin-top: 0; }
+    .card-actions .btn-refresh { margin-top: 0; flex: 1 1 100%; max-width: 420px; }
     .card-actions .ghost-btn { flex: 0 1 auto; }
+    .card-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); flex: 1 1 100%; max-width: 420px; }
+    .card-actions .tool-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; min-height: 56px; padding: 6px 4px; font-size: 0.8rem;
+    }
+    .tool-btn.is-fav svg { color: var(--accent-red-text); }
+    .welcome {
+      margin: 0 auto; max-width: 34ch; text-align: center; text-wrap: balance;
+      font-size: 0.95rem; line-height: 1.5; color: var(--ink-secondary);
+    }
+    .toast-action {
+      flex: none; min-height: 44px; margin: -8px -14px -8px 4px; padding: 0 14px; border: none; border-radius: 999px;
+      background: none; color: var(--accent-text); font: 600 0.88rem var(--font-base); cursor: pointer;
+    }
+    .notes-list { width: 100%; max-width: 900px; margin: 0 auto; box-sizing: border-box; }
+    .notes-text { font-size: 0.95rem; line-height: 1.5; color: var(--ink-primary); white-space: pre-line; overflow-wrap: anywhere; }
+    .codex-list:focus { outline: none; }
+    .codex-backup {
+      box-sizing: border-box; width: 100%; max-width: 900px; margin: var(--space-xl) auto 0;
+      padding-top: var(--space-md); border-top: var(--border-thin);
+    }
+    .codex-backup h3 { margin: 0 0 var(--space-xs); font: 500 1.2rem var(--font-ritual); color: var(--ink-primary); }
+    .codex-backup p { margin: 0 0 var(--space-md); font-size: 0.88rem; line-height: 1.5; color: var(--ink-secondary); }
+    .reminder-title:focus { outline: none; }
+    .reminder-label { display: flex; align-items: center; gap: var(--space-sm); font-size: 0.9rem; color: var(--ink-secondary); }
+    .reminder-time {
+      min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: var(--radius-panel);
+      background: var(--bg-secondary); border: var(--border-thin); color: var(--ink-primary); font: 400 1rem var(--font-base);
+    }
+    [data-theme="dark"] .reminder-time { color-scheme: dark; }
     .card-note, .followup {
       background: var(--glass-bg); border: var(--border-thin); border-radius: var(--radius-panel);
       padding: var(--space-md); margin-top: var(--space-sm);
@@ -1062,7 +1096,7 @@
     .note-label { font-size: 0.8rem; color: var(--ink-secondary); font-weight: 500; }
     .note-textarea {
       box-sizing: border-box; width: 100%; min-height: 88px; resize: vertical;
-      font: 400 0.95rem/1.5 var(--font-base); color: var(--ink-primary);
+      font: 400 1rem/1.5 var(--font-base); color: var(--ink-primary);
       background: var(--bg-secondary); border: var(--border-thin); border-radius: var(--radius-chip);
       padding: var(--space-sm);
     }
@@ -1073,8 +1107,8 @@
 
     /* ===== HISTORIAL DE DÍAS ===== */
     button.streak-badge { font: inherit; cursor: pointer; background: none; border: none; padding: 4px 6px; min-height: 24px; color: inherit; }
-    .codex-tabs { display: flex; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-sm); }
-    .days-view { padding: 0 var(--space-lg) var(--space-lg); max-width: 520px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+    .codex-tabs { display: flex; gap: var(--space-sm); width: 100%; max-width: 900px; margin: 0 auto var(--space-md); }
+    .days-view { padding: 0 0 var(--space-lg); max-width: 520px; width: 100%; margin: 0 auto; box-sizing: border-box; }
     .days-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
     .days-nav .ghost-btn { min-width: 44px; padding: 0; font-size: 1.2rem; }
     .days-nav .ghost-btn:disabled { opacity: 0.35; cursor: default; }
@@ -1131,6 +1165,52 @@
       .main-content { gap: var(--space-xl); }
       .app-header { gap: var(--space-md); }
     }
+
+    /* ===== PULIDO VISUAL ===== */
+    html.modal-open { overflow: hidden; } /* el fondo no se desplaza tras el modal */
+    .modal-overlay {
+      overscroll-behavior: contain;
+      padding: calc(var(--space-lg) + env(safe-area-inset-top)) var(--space-lg) calc(var(--space-lg) + env(safe-area-inset-bottom));
+      box-sizing: border-box;
+    }
+    .modal-header { margin-bottom: var(--space-md); padding-bottom: var(--space-sm); }
+    .modal-title { margin: 0; font-weight: 500; font-size: 2rem; }
+    .info-content { line-height: 1.65; overflow-wrap: anywhere; }
+    .info-content h3 { font-size: 1.25rem; font-weight: 500; margin-bottom: var(--space-xs); }
+    .info-content p { margin: 0 0 var(--space-sm); }
+    .info-content ul { margin: 0 0 var(--space-sm); padding-left: 1.2em; }
+    .info-content li { margin-bottom: var(--space-xs); }
+    .codex-item-main { padding: var(--space-lg); padding-right: 60px; gap: var(--space-sm); }
+    .codex-list { gap: var(--space-md); }
+
+    /* En temas claros las estrellas se invierten a manchas oscuras: quedan como textura tenue */
+    [data-theme="light"] .galaxy-container,
+    [data-theme="sumi-e"] .galaxy-container { opacity: 0.16; }
+
+    /* Menú: cada icono lleva su nombre a la vista, también en táctil */
+    .floating-menu-container { bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); }
+    .menu-options { gap: 12px; }
+    .menu-opt-btn { background: var(--bg-secondary); }
+    .menu-opt-btn::after { display: block; right: 62px; font-size: 0.85rem; color: var(--ink-primary); background: var(--bg-secondary); }
+    .floating-menu-container.active .menu-opt-btn::after { opacity: 1; transform: none; transition-delay: 0s; }
+    .app-container {
+      padding-top: calc(var(--space-md) + env(safe-area-inset-top));
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+    @media (max-height: 620px) {
+      .menu-options { gap: 6px; }
+      .menu-opt-btn { width: 46px; height: 46px; }
+    }
+    /* Teléfono en horizontal: seis opciones no caben en una columna */
+    @media (max-height: 430px) {
+      .floating-menu-container { align-items: flex-end; }
+      .menu-options { display: grid; grid-template-columns: repeat(2, auto); column-gap: 152px; row-gap: 12px; }
+    }
+    .reveal-hint { text-wrap: balance; }
+    @media (max-width: 360px) {
+      .pc-card .pc-wisdom-category { letter-spacing: 0.12em; }
+      .codex-tabs .chip-btn { padding: 0 12px; white-space: nowrap; }
+    }
   </style>
 </head>
 
@@ -1151,11 +1231,11 @@
           </p>
           <p>
             Bienvenido al <strong>Oráculo Taoísta</strong>, un espacio digital de meditación, sincronía diaria y mindfulness offline. 
-            Esta aplicación te ofrece un acceso íntimo y personal a <strong>414 reflexiones y prácticas diarias</strong> basadas en la filosofía taoísta, 
+            Esta aplicación te ofrece un acceso íntimo y personal a <strong>350 reflexiones y prácticas diarias</strong> basadas en la filosofía taoísta, 
             el budismo zen, estoicismo, mindfulness y otras tradiciones contemplativas clásicas y contemporáneas.
           </p>
           <p>
-            Cada consulta te ofrece una frase de sabiduría ancestral, una interpretación profunda adaptada al día a día moderno y una invitación o práctica concreta para integrar en tu jornada de hoy.
+            Cada consulta te ofrece una frase, una interpretación breve y una invitación concreta para hoy, con su fuente: texto clásico, paráfrasis o creación original.
           </p>
         </section>
 
