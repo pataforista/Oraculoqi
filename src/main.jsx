@@ -1156,7 +1156,7 @@ function App() {
     if (showCodex) {
       document.title = "El Codex — Oráculo Taoísta";
     } else if (showInfo) {
-      document.title = "Protocolo Erudito — Oráculo Taoísta";
+      document.title = "Sobre el mazo y sus fuentes — Oráculo Taoísta";
     } else if (card && cardVisible) {
       document.title = `Sincronía: ${categoryLabel(card.categoria).toLowerCase()} — Oráculo Taoísta`;
     } else {
@@ -1748,16 +1748,25 @@ function App() {
       {showInfo && (
         <div ref={infoRef} className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-title" onClick={() => setShowInfo(false)}>
           <header className="modal-header" onClick={(e) => e.stopPropagation()}>
-            <h2 id="info-title" className="modal-title">Protocolo Erudito</h2>
+            <h2 id="info-title" className="modal-title">Sobre el mazo y sus fuentes</h2>
             <button className="close-btn" onClick={() => setShowInfo(false)} aria-label="Cerrar modal">&times;</button>
           </header>
           <div className="info-content" onClick={(e) => e.stopPropagation()}>
-            <h3>Sobre el Conocimiento</h3>
-            <p>El conocimiento interior no es neutral. A veces se explora como un paisaje. A veces se escucha como un ritual. En ambos casos, tiene consecuencias.</p>
-            <h3>Créditos</h3>
-            <p>Diseño y Concepto: Cosmología Visual de la Reflexión.</p>
-            <p>Desarrollado para la contemplación diaria.</p>
-            <p>Contacto y Sugerencias: <a href="mailto:miniappsminisoluciones@gmail.com" style={{color: 'var(--accent-text)'}}>miniappsminisoluciones@gmail.com</a></p>
+            <h3>Qué contiene</h3>
+            <p>{window.TAOISTA_DATASET?.cards.length ?? 'Varios cientos de'} cartas en 12 categorías. Cada una reúne una frase, una interpretación breve y una invitación para hoy.</p>
+            <p>El mazo une dos miradas: la tradición taoísta y chan/zen, y la terapia de aceptación y compromiso (ACT), que trabaja con valores y acciones concretas. También hay ideas budistas, estoicas y contemporáneas.</p>
+            <h3>De dónde vienen los textos</h3>
+            <p>No todo es cita antigua. Al pie de cada carta verás su fuente:</p>
+            <ul>
+              <li><strong>Textos clásicos:</strong> versiones breves de obras como el Daodejing, el Zhuangzi, el Yijing o el Wumenguan, con el capítulo o caso cuando se conoce.</li>
+              <li><strong>Paráfrasis y atribuciones:</strong> frases modernas inspiradas en una tradición o un autor, o cuyo origen no está confirmado.</li>
+              <li><strong>Creaciones originales:</strong> escritas para este mazo, a veces con la forma de un diálogo zen o a partir de ideas de ACT.</li>
+            </ul>
+            <h3>Cómo leerlo</h3>
+            <p>Los koans y las estratagemas son imágenes, no instrucciones. Si uno habla de golpes, cortes o batallas, busca lo que señala.</p>
+            <p>Las invitaciones son ejercicios breves de reflexión. Adáptalas o déjalas pasar si hoy no te sirven. No sustituyen la atención médica ni psicológica; si el malestar es intenso o persiste, busca ayuda profesional.</p>
+            <h3>Contacto</h3>
+            <p>Contacto y sugerencias: <a href="mailto:miniappsminisoluciones@gmail.com" style={{color: 'var(--accent-text)'}}>miniappsminisoluciones@gmail.com</a></p>
             <h3>Recordatorio diario</h3>
             <p>Añade un aviso a las 9:00 en tu calendario. Al tocarlo se abre directamente tu sincronía del día.</p>
             <div className="info-actions">

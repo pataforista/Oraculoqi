@@ -76,7 +76,7 @@ window.TAOISTA_DATASET = {
     },
     {
       "id": "TAO_0009",
-      "frase": "No esperas viento perfecto para zarpar.",
+      "frase": "No esperes viento perfecto para zarpar.",
       "interpretacion": "La acción no requiere condiciones ideales. Esperar el viento perfecto es una forma de no zarpar.",
       "practica_hoy": "Empieza hoy una tarea en versión «imperfecta pero real»: 5 minutos, sin condiciones ideales.",
       "categoria": "accion_constancia",
@@ -189,7 +189,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta hoy una queja por «la forma» (horario, orden, presentación) y comprueba si el fondo cambia.",
       "categoria": "discernimiento_no_saber",
       "linaje": "contemporaneo",
-      "nota_editorial": "Parábola de «Tres por la mañana»."
+      "nota_editorial": "Zhuangzi, cap. 2 (Qiwulun), «tres por la mañana»"
     },
     {
       "id": "TAO_0024",
@@ -231,7 +231,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0028",
       "frase": "Bebió el té y se dio cuenta de que «té» era solo una palabra.",
       "interpretacion": "La palabra «té» no calienta ni tiene aroma. La experiencia directa llega antes que el concepto y siempre lo desborda.",
-      "practica_hoy": "Bebe un vaso de agua notando tres sensaciones (temperatura, textura, sabor) sin nombrarla. Al final, una sola palabra descriptiva.",
+      "practica_hoy": "Bebe un vaso de agua notando tres sensaciones (temperatura, textura, sabor) sin nombrarlas. Al final, una sola palabra descriptiva.",
       "categoria": "presencia_atencion",
       "linaje": "contemporaneo",
       "nota_editorial": "Creación original (sin fuente)"
@@ -261,7 +261,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Escribe en una frase qué buscas en esta etapa de tu vida. Debajo, una evidencia de que ya tienes una parte. Pregúntate: ¿la búsqueda me acerca o me impide ver?",
       "categoria": "apego_impermanencia",
       "linaje": "contemporaneo",
-      "nota_editorial": "Ilustraciones del Buey."
+      "nota_editorial": "Tradición chan; Los diez cuadros del buey, Kuoan Shiyuan"
     },
     {
       "id": "TAO_0032",
@@ -315,7 +315,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Ante una molestia hoy, escribe dos líneas: «qué ocurrió» y «qué me dije sobre eso». Si hace falta actuar, actúa sobre lo primero.",
       "categoria": "discernimiento_no_saber",
       "linaje": "zen",
-      "nota_editorial": "Koan del viento y la bandera."
+      "nota_editorial": "Wumenguan, caso 29 (Huineng): el viento y la bandera"
     },
     {
       "id": "TAO_0040",
@@ -414,7 +414,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Elige un proyecto y quita una cosa que lo hace más pesado (una herramienta, un paso, una reunión). Pregúntate: ¿qué estoy acumulando por seguridad y no por necesidad?",
       "categoria": "control_fluidez",
       "linaje": "contemporaneo",
-      "nota_editorial": "Arte de la Guerra."
+      "nota_editorial": "Sunzi, El arte de la guerra"
     },
     {
       "id": "TAO_0051",
@@ -423,7 +423,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Ante un error hoy, escribe el hecho en una línea y la etiqueta en otra («soy torpe»). Actúa sobre el hecho.",
       "categoria": "mente_lenguaje",
       "linaje": "contemporaneo",
-      "nota_editorial": "Sobre la mente discriminatoria."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0053",
@@ -438,7 +438,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0055",
       "frase": "Alguien que perdió su hacha sospechó del hijo de su vecino.",
       "interpretacion": "Nuestras sospechas y prejuicios colorean la realidad. El juicio apresurado crea falsos culpables, haciendo que veamos en los demás el reflejo de nuestros propios miedos o pérdidas cotidianas.",
-      "practica_hoy": "Hoy, cuando sientas desconfianza o juzgues la intención de alguien, detente un segundo. Recuerda que puedes estar proyectando tu propia inquietud y observa al otro con una mente despejada.",
+      "practica_hoy": "Cuando hoy desconfíes de alguien, escribe dos hechos observables de su conducta antes de sacar conclusiones.",
       "categoria": "discernimiento_no_saber",
       "linaje": "taoismo",
       "nota_editorial": "Liezi, cap. 8 (说符): «人有亡鈇者，意其邻之子»; trad. Preciado Idoeta"
@@ -603,7 +603,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Haz hoy una comida —o al menos los primeros 5 minutos— sin pantallas ni multitarea, atendiendo al sabor y al ritmo.",
       "categoria": "accion_constancia",
       "linaje": "zen",
-      "nota_editorial": "Linji."
+      "nota_editorial": "Tradición chan (cf. Dazhu Huihai / Linji lu)"
     },
     {
       "id": "TAO_0075",
@@ -743,8 +743,8 @@ window.TAOISTA_DATASET = {
     {
       "id": "TAO_0095",
       "frase": "La Penumbra preguntó a la Sombra: ¿Por qué te mueves tanto?",
-      "interpretacion": "La sombra se mueve porque la penumbra se mueve; el observador no ve su propia participación. La frase apunta a la codependencia de lo que parece autónomo.",
-      "practica_hoy": "Detecta hoy una reacción propia (molestia, prisa) y rastrea qué la provocó a ti. Una frase: «esto reaccionó a ___».",
+      "interpretacion": "La penumbra reprocha a la sombra que se mueva tanto, y la sombra responde que ella también depende de otra cosa. Pocas reacciones nacen solas: casi siempre algo las puso en marcha.",
+      "practica_hoy": "Detecta hoy una reacción propia (molestia, prisa) y rastrea qué la disparó en ti. Una frase: «esto reaccionó a ___».",
       "categoria": "regulacion_autocuidado",
       "linaje": "taoismo",
       "nota_editorial": "Zhuangzi, cap. 2 (齐物论): «罔两问景»; trad. Preciado Idoeta"
@@ -774,7 +774,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "En el próximo desacuerdo, pregunta a la otra persona qué ve y repítelo antes de responder. Pregúntate: ¿qué parte de la luna se ve desde su río y no desde el mío?",
       "categoria": "vinculos_limites",
       "linaje": "contemporaneo",
-      "nota_editorial": "Metáfora clásica."
+      "nota_editorial": "Motivo de la tradición chan/zen (la luna en las aguas)"
     },
     {
       "id": "TAO_0101",
@@ -1197,7 +1197,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Nota hoy una imagen tuya antigua (foto, recuerdo) y pregúntate: «¿quién la mira ahora?». No respondas.",
       "categoria": "observador",
       "linaje": "contemporaneo",
-      "nota_editorial": "Creación original (sin fuente); resonancia con self-as-context (ACT)"
+      "nota_editorial": "Creación original (sin fuente); resonancia con el yo como contexto (ACT)"
     },
     {
       "id": "TAO_0152",
@@ -1206,7 +1206,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Nota hoy un olvido (nombre, tarea) y comprueba: «¿sigo aquí?». Una respiración.",
       "categoria": "observador",
       "linaje": "contemporaneo",
-      "nota_editorial": "Creación original (sin fuente); resonancia con self-as-context (ACT)"
+      "nota_editorial": "Creación original (sin fuente); resonancia con el yo como contexto (ACT)"
     },
     {
       "id": "TAO_0153",
@@ -1557,12 +1557,12 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Recuerda un momento muy bueno que intentaste repetir. Escribe qué te dejó, no cómo recuperarlo. Pregúntate: ¿qué queda de aquello en mi vida de hoy?",
       "categoria": "apego_impermanencia",
       "linaje": "contemporaneo",
-      "nota_editorial": "Enseñanza sobre el apego a los estados."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0198",
       "frase": "La mente pide certeza; la vida ofrece evidencia.",
-      "interpretacion": "Exigir certeza total antes de actuar es una trampa de evitación. Un criterio más realista es evidencia suficiente y valores claros, aceptando resto de incertidumbre.",
+      "interpretacion": "Exigir certeza total antes de actuar es una trampa de evitación. Un criterio más realista es evidencia suficiente y valores claros, aceptando el resto de incertidumbre.",
       "practica_hoy": "Define qué evidencia mínima necesitas para una decisión (2 datos). Tómala con eso, sin buscar el dato perfecto.",
       "categoria": "discernimiento_no_saber",
       "linaje": "contemporaneo",
@@ -1715,7 +1715,7 @@ window.TAOISTA_DATASET = {
     {
       "id": "TAO_0227",
       "frase": "Cuando nombras el sufrimiento, deja de ser dueño y se vuelve visitante.",
-      "interpretacion": "Etiquetar con precisión (‘ansiedad’, ‘tristeza’, ‘vergüenza’) reduce la confusión y facilita elección de respuesta. No es magia: es regulación por clarificación y distancia.",
+      "interpretacion": "Etiquetar con precisión («ansiedad», «tristeza», «vergüenza») reduce la confusión y facilita elección de respuesta. No es magia: es regulación por clarificación y distancia.",
       "practica_hoy": "Pon nombre a la emoción dominante y agrega una frase funcional: «Puedo sostener esto y hacer un paso pequeño».",
       "categoria": "regulacion_autocuidado",
       "linaje": "contemporaneo",
@@ -1773,7 +1773,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Ante una molestia hoy, escribe dos cosas: «lo que depende de mí» y «lo que no depende de mí». Una línea cada una.",
       "categoria": "humildad_ego",
       "linaje": "contemporaneo",
-      "nota_editorial": "Analectas (influencia)."
+      "nota_editorial": "Analectas 15.21"
     },
     {
       "id": "TAO_0235",
@@ -1800,7 +1800,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta una frase identitaria («yo soy…»). Cámbiala por «mi mente dice que soy…» y observa la diferencia.",
       "categoria": "observador",
       "linaje": "contemporaneo",
-      "nota_editorial": "Creación original (sin fuente); resonancia con self-as-context (ACT)"
+      "nota_editorial": "Creación original (sin fuente); resonancia con el yo como contexto (ACT)"
     },
     {
       "id": "TAO_0238",
@@ -1827,7 +1827,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Escucha durante 1 minuto los sonidos que te rodean sin intentar que cesen.",
       "categoria": "presencia_atencion",
       "linaje": "contemporaneo",
-      "nota_editorial": "El sonido del valle."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0241",
@@ -1887,7 +1887,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0249",
       "frase": "El miedo no es un muro; es una brújula.",
       "interpretacion": "El miedo psicológico suele señalar valores importantes. La frase apunta a leerlo como información, no como obstáculo.",
-      "practica_hoy": "Pregunta: «si no tuviera miedo, ¿valdría la pena?».",
+      "practica_hoy": "Ante algo que hoy evitas, pregúntate: «si no tuviera miedo, ¿valdría la pena?» y anota una línea.",
       "categoria": "valores_direccion",
       "linaje": "act",
       "nota_editorial": "Basado en el marco ACT: Hayes, Strosahl & Wilson (2012), Acceptance and Commitment Therapy: The Process and Practice of Mindful Change."
@@ -2124,7 +2124,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Distingue hoy: «esto apareció en mi cuerpo» y «esta es la acción que elijo hacer ahora».",
       "categoria": "humildad_ego",
       "linaje": "estoicismo",
-      "nota_editorial": "Creación original (sin fuente); tema estoico-CBT (no cita literal)"
+      "nota_editorial": "Creación original (sin fuente); tema estoico y cognitivo-conductual (TCC) (no cita literal)"
     },
     {
       "id": "TAO_0287",
@@ -2166,7 +2166,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0291",
       "frase": "La soledad asusta cuando huyes de tu mente; descansa cuando dejas de pelear con ella.",
       "interpretacion": "A veces lo que asusta de la soledad es lo que se oye en ella. Cuando baja la pelea con uno mismo, puede volverse descanso.",
-      "practica_hoy": "Pasa 10 minutos a solas sin pantallas ni audio. Si te sientes aislado, usa ese rato para escribir a alguien de confianza.",
+      "practica_hoy": "Cuando notes el impulso de llenar un silencio con el teléfono, espera 2 minutos notando qué dice tu mente.",
       "categoria": "regulacion_autocuidado",
       "linaje": "existencialismo",
       "nota_editorial": "Creación original (sin fuente)"
@@ -2175,7 +2175,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0293",
       "frase": "Cuando dejó de preguntar por qué sufría, el sufrimiento cambió.",
       "interpretacion": "La lucha intelectual («por qué») sostiene lo que combate. La aceptación no responde la pregunta: la disuelve.",
-      "practica_hoy": "No busques hoy la causa de una molestia; solo nótala.",
+      "practica_hoy": "No busques hoy la causa de una molestia menor o emocional; solo nótala. Si es un dolor físico nuevo o intenso, atiéndelo.",
       "categoria": "aceptacion_malestar",
       "linaje": "mindfulness",
       "nota_editorial": "Sallatha Sutta (SN 36.6), la segunda flecha"
@@ -2245,7 +2245,7 @@ window.TAOISTA_DATASET = {
     },
     {
       "id": "TAO_0312",
-      "frase": "Hojas en el Arroyo",
+      "frase": "Hojas en el arroyo.",
       "interpretacion": "La corriente se lleva lo que se suelta. La frase apunta a la atención que deja pasar sin retener.",
       "practica_hoy": "Durante 2 minutos, coloca cada pensamiento sobre una hoja en un arroyo y déjalo pasar sin retenerlo ni llevar la cuenta.",
       "categoria": "mente_lenguaje",
@@ -2345,7 +2345,7 @@ window.TAOISTA_DATASET = {
     {
       "id": "TAO_0354",
       "frase": "El momento presente no te salva; te revela.",
-      "interpretacion": "‘Estar aquí’ no es una promesa de alivio, sino un método de contacto con lo real. Lo que aparece puede ser agradable o duro; la práctica es no huir automáticamente.",
+      "interpretacion": "«Estar aquí» no es una promesa de alivio, sino un método de contacto con lo real. Lo que aparece puede ser agradable o duro; la práctica es no huir automáticamente.",
       "practica_hoy": "Haz un escaneo corporal de 90 segundos. Solo etiqueta sensaciones (tensión, calor, pulso) sin corregirlas.",
       "categoria": "presencia_atencion",
       "linaje": "mindfulness",
@@ -2356,13 +2356,13 @@ window.TAOISTA_DATASET = {
       "frase": "Volver a empezar no es fracasar; es la práctica.",
       "interpretacion": "La práctica incluye el retorno, no solo la continuidad. El fracaso es parte del ciclo, no su interrupción.",
       "practica_hoy": "Detecta hoy un momento en que «falles» en algo (una práctica, un hábito) y anota: «volví». No «fracasé».",
-      "categoria": "vinculos_limites",
+      "categoria": "accion_constancia",
       "linaje": "mindfulness",
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0356",
-      "frase": "El Tablero de Ajedrez: Eres el tablero, no las piezas.",
+      "frase": "El tablero de ajedrez: eres el tablero, no las piezas.",
       "interpretacion": "Las piezas blancas y negras pelean durante toda la partida; el tablero las sostiene. Tus pensamientos y emociones son piezas, no el espacio donde se mueven.",
       "practica_hoy": "Cuando aparezca un sentimiento difícil, visualízalo como una pieza moviéndose. Recuérdate: «Yo soy el tablero».",
       "categoria": "observador",
@@ -2373,7 +2373,7 @@ window.TAOISTA_DATASET = {
       "id": "TAO_0357",
       "frase": "Cuidar no es cargar.",
       "interpretacion": "Hacer por otro todo lo que podría hacer solo termina debilitándolo y agotándote. Acompañar deja a cada uno su parte.",
-      "practica_hoy": "Identifica una tarea que haces por alguien que puede hacerla y propónle, con amabilidad, que la retome.",
+      "practica_hoy": "Identifica una tarea que haces por alguien que puede hacerla y proponle, con amabilidad, que la retome.",
       "categoria": "vinculos_limites",
       "linaje": "sistemica",
       "nota_editorial": "Creación original (sin fuente)"
@@ -2412,7 +2412,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Ante un dilema que hoy te plantees como «todo o nada», detente y escribe una tercera opción fuera de esos dos extremos.",
       "categoria": "discernimiento_no_saber",
       "linaje": "zen",
-      "nota_editorial": "Wumenguan (caso 1, «Joshu's Dog»)."
+      "nota_editorial": "Wumenguan, caso 1 («El perro de Zhaozhou»)"
     },
     {
       "id": "TAO_0363",
@@ -2583,7 +2583,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Elige algo menor que sueles supervisar y déjalo 10 minutos sin intervenir. Observa qué pasa.",
       "categoria": "control_fluidez",
       "linaje": "taoismo",
-      "nota_editorial": "Concepto central."
+      "nota_editorial": "Creación original (sin fuente); tema wu wei"
     },
     {
       "id": "TAO_0393",
@@ -2599,7 +2599,7 @@ window.TAOISTA_DATASET = {
       "frase": "Así como una flor, que parece hermosa por su color pero carece de perfume, son las palabras estériles de quien las proclama pero no las practica.",
       "interpretacion": "La palabra sin práctica es flor sin perfume: bella por fuera, estéril por dentro. La frase apunta a la coherencia entre decir y hacer.",
       "practica_hoy": "Detecta hoy una idea que «predicas» y no practicas. Haz una acción mínima coherente con ella.",
-      "categoria": "control_fluidez",
+      "categoria": "humildad_ego",
       "linaje": "budismo",
       "nota_editorial": "Dhammapada, cap. IV (Puppha-vagga), vv. 51-52."
     },
@@ -2700,7 +2700,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Al terminar hoy una actividad que te absorba, escribe una línea sin buscar la respuesta correcta. Pregúntate: ¿dónde estaba «yo» mientras lo hacía?",
       "categoria": "observador",
       "linaje": "zen",
-      "nota_editorial": "Indagación del Self."
+      "nota_editorial": "Creación original (sin fuente); indagación del yo"
     },
     {
       "id": "TAO_0435",
@@ -2709,7 +2709,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta hoy una explicación que quieras corregir y déjala pasar. Nota qué ocurre.",
       "categoria": "vinculos_limites",
       "linaje": "zen",
-      "nota_editorial": "Pedagogía de la espera."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0436",
@@ -2727,7 +2727,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta hoy un momento en que explicas en vez de sentir (por ejemplo, analizar una emoción). Detente 30 segundos y nota el cuerpo. Pregúntate: ¿qué evito al explicarlo?",
       "categoria": "mente_lenguaje",
       "linaje": "zen",
-      "nota_editorial": "Bloqueo de la mente lógica."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0439",
@@ -2736,7 +2736,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Dibuja un círculo de un solo trazo, sin repetirlo. Míralo un minuto. Pregúntate: ¿qué hago hoy a medias por miedo a que no salga perfecto?",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Símbolo del círculo."
+      "nota_editorial": "Motivo de la tradición chan/zen (ensō)"
     },
     {
       "id": "TAO_0441",
@@ -2745,7 +2745,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Antes de empezar tu primera tarea mañana, haz tres respiraciones y nota que ya estás aquí. Pregúntate: ¿qué cambia si actúo desde lo que tengo y no desde lo que me falta?",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Naturaleza original."
+      "nota_editorial": "Motivo de la tradición chan/zen (naturaleza original)"
     },
     {
       "id": "TAO_0443",
@@ -2763,7 +2763,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Piensa en alguien que te enseñó algo sin decirlo, con su ejemplo. Escríbele o recuérdalo con una frase concreta. Pregúntate: ¿qué enseño yo sin palabras?",
       "categoria": "vinculos_limites",
       "linaje": "zen",
-      "nota_editorial": "Tradición oral."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0446",
@@ -2781,7 +2781,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Hoy haz tu práctica (o una actividad que te gusta) sin registrar resultados. Pregúntate al terminar: ¿la disfruté menos o más sin medirla?",
       "categoria": "apego_impermanencia",
       "linaje": "zen",
-      "nota_editorial": "Mushotoku (sin espíritu de provecho)."
+      "nota_editorial": "Motivo de la tradición chan/zen (mushotoku, sin espíritu de provecho)"
     },
     {
       "id": "TAO_0448",
@@ -2799,7 +2799,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Ante una pequeña contrariedad hoy (un derrame, un retraso), nombra lo que pasó en una frase y nota que ya está cambiando. No hace falta sonreír si no te sale.",
       "categoria": "apego_impermanencia",
       "linaje": "zen",
-      "nota_editorial": "El Buda sonriente."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0450",
@@ -2817,7 +2817,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Mira hoy un objeto simple (una planta, una taza) durante 60 segundos sin convertirlo en idea. Solo notar.",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Wumenguan (无门关), caso 37: «庭前柏树子» (el ciprés/ciprés del patio), Zhaozhou Congshen; trad. Villalba. Caso también comentado en la tradición chan posterior."
+      "nota_editorial": "Wumenguan (无门关), caso 37: «庭前柏树子» (el ciprés del patio), Zhaozhou Congshen; trad. Villalba. Caso también comentado en la tradición chan posterior."
     },
     {
       "id": "TAO_0454",
@@ -2844,7 +2844,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta hoy un elogio y pregúntate: «¿qué parte es información y qué parte es ruido?». Una frase.",
       "categoria": "humildad_ego",
       "linaje": "zen",
-      "nota_editorial": "Historia de Xu You."
+      "nota_editorial": "Relato clásico chino de Xu You (cf. Zhuangzi, cap. 1)"
     },
     {
       "id": "TAO_0457",
@@ -2853,7 +2853,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Detecta hoy una situación que estás postergando por preparación excesiva y actúa antes de terminar de preparar. Una vez.",
       "categoria": "accion_constancia",
       "linaje": "zen",
-      "nota_editorial": "Crítica a la teoría."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0458",
@@ -2889,7 +2889,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Tómate 10 minutos sin redes ni mensajes, avisando antes a quien lo necesite.",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Final de la historia."
+      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0463",
@@ -2898,7 +2898,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "Bebe un vaso de agua despacio, notando temperatura y peso. Pregúntate: ¿qué gesto sencillo de mi día hago sin estar presente?",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Maestro Matsu."
+      "nota_editorial": "Atribuido a Mazu Daoyi, sin localización textual"
     },
     {
       "id": "TAO_0464",
@@ -3312,7 +3312,7 @@ window.TAOISTA_DATASET = {
       "practica_hoy": "En una conversación difícil hoy, deja un silencio de cinco segundos antes de responder. Pregúntate: ¿qué apareció en ese silencio que no habría aparecido con palabras?",
       "categoria": "presencia_atencion",
       "linaje": "zen",
-      "nota_editorial": "Transmisión silenciosa."
+      "nota_editorial": "Motivo de la tradición chan/zen (transmisión silenciosa)"
     },
     {
       "id": "TAO_0571",
