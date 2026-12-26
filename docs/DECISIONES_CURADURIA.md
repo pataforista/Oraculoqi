@@ -51,3 +51,36 @@ TAO_0206, TAO_0207, TAO_0208, TAO_0210, TAO_0211, TAO_0215, TAO_0216, TAO_0217, 
 - Acción: una conducta realizable hoy en un máximo de 10 minutos.
 - Comillas « »; Daodejing, Zhuangzi, Wumenguan, Mazu.
 - W304 (palabras clave por proceso ACT) pasa a informativa: las categorías nuevas reúnen cartas ACT y contemplativas.
+
+# Cierre en 350 cartas (v1.4.0)
+
+Segundo recorte, de 376 a 350: creaciones originales o atribuciones sin localizar cuya idea ya cubre otra carta. `retiradas` conserva ahora 64 cartas.
+
+| Retirada | Idea cubierta por |
+|---|---|
+| TAO_0432 | TAO_0114 |
+| TAO_0478 | TAO_0004 |
+| TAO_0481 | TAO_0039 |
+| TAO_0556 | TAO_0026 |
+| TAO_0558 | TAO_0573 |
+| TAO_0559 | TAO_0029 |
+| TAO_0561 | TAO_0031 |
+| TAO_0562 | TAO_0111 |
+| TAO_0563 | TAO_0433 |
+| TAO_0564 | TAO_0455 |
+| TAO_0565 | TAO_0377 |
+| TAO_0463 | TAO_0540 |
+| TAO_0541 | TAO_0137 |
+| TAO_0543 | TAO_0455 |
+| TAO_0571 | TAO_0452 |
+| TAO_0576 | TAO_0125 |
+| TAO_0577 | TAO_0502 |
+| TAO_0423 | TAO_0426 y TAO_0116 |
+| TAO_0466 | TAO_0447 |
+| TAO_0468 | TAO_0192 |
+| TAO_0569 | TAO_0137 |
+| TAO_0472 | TAO_0427 |
+| TAO_0490 | TAO_0324 |
+| TAO_0579 | TAO_0038 |
+| TAO_0244 | TAO_0027 |
+| TAO_0566 | TAO_0285 |

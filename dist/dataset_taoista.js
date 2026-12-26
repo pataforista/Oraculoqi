@@ -1839,15 +1839,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Atribuido a Nanquan; cf. Wumenguan, caso 24 (Fengxue: el habla y el silencio)"
     },
     {
-      "id": "TAO_0244",
-      "frase": "El tiempo bien usado reduce ansiedad futura.",
-      "interpretacion": "Parte de la inquietud por el futuro se alimenta de asuntos sin empezar. Una acción pequeña hoy le quita peso a mañana.",
-      "practica_hoy": "Dedica 5 minutos a algo que mañana agradecerás tener hecho.",
-      "categoria": "vinculos_limites",
-      "linaje": "contemporaneo",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0245",
       "frase": "No toda incomodidad es señal de error.",
       "interpretacion": "Aprender, cambiar o poner un límite suele incomodar. El malestar pide atención, pero no demuestra por sí solo que vayas mal.",
@@ -2613,15 +2604,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Paráfrasis moderna inspirada en Dōgen"
     },
     {
-      "id": "TAO_0423",
-      "frase": "El maestro caminó sin decir nada.",
-      "interpretacion": "El maestro no explica el camino: lo recorre. Hay enseñanzas que se entienden mejor viendo caminar a alguien.",
-      "practica_hoy": "Camina 3 minutos sin audio y sin lectura: solo andar.",
-      "categoria": "accion_constancia",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0424",
       "frase": "El maestro golpeó al discípulo antes de que terminara de hablar.",
       "interpretacion": "La respuesta corta la rumiación antes de que se despliegue. El golpe es imagen del corte, no castigo.",
@@ -2671,15 +2653,6 @@ window.TAOISTA_DATASET = {
       "frase": "El maestro dijo: «No acumules comprensión».",
       "interpretacion": "Una idea guardada y nunca usada termina ocupando el sitio de la experiencia. Comprender también es ponerla a trabajar.",
       "practica_hoy": "Aplica durante 5 minutos una idea que ya conoces y nunca has probado.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0432",
-      "frase": "Un monje preguntó: «¿Qué debo recordar?» El maestro respondió: «Olvida».",
-      "interpretacion": "Demasiadas reglas en la cabeza estorban al gesto. Olvidar, aquí, es confiar en lo que ya se aprendió.",
-      "practica_hoy": "Elige una regla personal poco importante («siempre tengo que…») y déjala en pausa por hoy.",
       "categoria": "discernimiento_no_saber",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
@@ -2892,15 +2865,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
-      "id": "TAO_0463",
-      "frase": "Preguntaron por la verdad última. El maestro bebió agua.",
-      "interpretacion": "Ante la pregunta más alta, el maestro hace lo más simple: beber agua. La verdad no está lejos de los actos básicos; está en hacerlos del todo.",
-      "practica_hoy": "Bebe un vaso de agua despacio, notando temperatura y peso. Pregúntate: ¿qué gesto sencillo de mi día hago sin estar presente?",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Atribuido a Mazu Daoyi, sin localización textual"
-    },
-    {
       "id": "TAO_0464",
       "frase": "Un monje preguntó: «¿Qué queda por decir?» El maestro respondió: «Escucha».",
       "interpretacion": "El monje busca una última frase y recibe una invitación a oír. Cuando ya se ha dicho mucho, la atención puede aportar más.",
@@ -2910,28 +2874,10 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
-      "id": "TAO_0466",
-      "frase": "Un monje preguntó: «¿Cómo saber si avanzo?» El maestro respondió: «No lo sabrás».",
-      "interpretacion": "Mirar el progreso a cada paso interrumpe la marcha. Algunos cambios solo se ven cuando ya han ocurrido.",
-      "practica_hoy": "Haz tu práctica durante 5 minutos sin evaluarla. Al terminar, pasa a otra cosa.",
-      "categoria": "accion_constancia",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0467",
       "frase": "Un monje preguntó: «¿Cómo sostener la práctica?» El maestro respondió: «No la cargues».",
       "interpretacion": "Una práctica convertida en carga suele acabar abandonada. Hacerla más pequeña puede ser la mejor manera de conservarla.",
       "practica_hoy": "Reduce tu práctica a su versión mínima (2 minutos) y hazla hoy.",
-      "categoria": "accion_constancia",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0468",
-      "frase": "Un monje preguntó: «¿Qué es avanzar?» El maestro respondió: «No retroceder».",
-      "interpretacion": "Hay días en que no perder terreno ya es avanzar. Mantener el mínimo conserva abierto el camino para mañana.",
-      "practica_hoy": "Mantén hoy un hábito mínimo (2 minutos) aunque no tengas ganas.",
       "categoria": "accion_constancia",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
@@ -2964,15 +2910,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
-      "id": "TAO_0472",
-      "frase": "El maestro dijo: «No busques salida».",
-      "interpretacion": "Buscar la salida a cada minuto convierte cualquier lugar en una cárcel. Quedarse un momento permite ver dónde estás.",
-      "practica_hoy": "Quédate 30 segundos con una incomodidad leve y segura sin buscar distracción.",
-      "categoria": "control_fluidez",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0474",
       "frase": "Un monje preguntó: «¿Por qué me distraigo?» El maestro respondió: «Porque quieres control».",
       "interpretacion": "Querer dominarlo todo reparte la atención en demasiados frentes. Al soltar uno, la mente encuentra un sitio donde posarse.",
@@ -2991,28 +2928,10 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
-      "id": "TAO_0478",
-      "frase": "El maestro dijo: «Cuando entiendes, ya es tarde».",
-      "interpretacion": "La explicación llega después de haber vivido algo. Esperar a entenderlo todo puede dejarte fuera de la experiencia.",
-      "practica_hoy": "Haz primero un paso mínimo de algo que llevas tiempo analizando. Explícalo después, si hace falta.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0480",
       "frase": "El maestro dijo: «No confundas quietud con claridad».",
       "interpretacion": "Un estanque puede estar quieto y turbio a la vez. La calma a veces es claridad y a veces es una forma de no mirar.",
       "practica_hoy": "Cuando hoy te sientas en calma, pregúntate qué asunto estás dejando fuera. Escribe una línea.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0481",
-      "frase": "El maestro dijo: «No te equivoques de enemigo».",
-      "interpretacion": "A menudo peleamos con la interpretación y dejamos intacto el hecho. Distinguirlos permite dirigir la fuerza hacia donde sirve.",
-      "practica_hoy": "Escribe una molestia en dos líneas: «el hecho» y «lo que interpreto». Actúa sobre la primera.",
       "categoria": "discernimiento_no_saber",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
@@ -3050,15 +2969,6 @@ window.TAOISTA_DATASET = {
       "interpretacion": "Creer que ya sabes cierra la puerta antes de mirar. La ignorancia más difícil de ver es la que se siente como certeza.",
       "practica_hoy": "Reemplaza hoy un «ya sé» por «voy a observar qué pasa».",
       "categoria": "humildad_ego",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0490",
-      "frase": "El maestro dijo: «No busques la verdad; deja de sostener opiniones».",
-      "interpretacion": "Una opinión defendida con fuerza puede ocupar el lugar de la pregunta. Aflojarla un poco deja entrar datos nuevos.",
-      "practica_hoy": "Convierte una opinión de hoy en una pregunta que puedas comprobar y escríbela.",
-      "categoria": "control_fluidez",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
     },
@@ -3171,24 +3081,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Tradición chan; cf. 赵州 «吃茶去» (Zhaozhou: «ve a tomar té»), recogido en Biyan Lu y Congrong Lu"
     },
     {
-      "id": "TAO_0541",
-      "frase": "Un monje preguntó algo profundo. El maestro preguntó: «¿Has comido?».",
-      "interpretacion": "La pregunta elevada tropieza con el estómago vacío. Atender lo básico también forma parte de la sabiduría.",
-      "practica_hoy": "Cuida una necesidad básica (comer/agua/sueño) antes de «resolver» lo demás.",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Variación de Zhaozhou; creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0543",
-      "frase": "Un monje preguntó: «¿Dónde empieza el camino?» El maestro respondió: «Aquí».",
-      "interpretacion": "No hay preparación previa para el contacto. La frase apunta a que el camino no se posterga.",
-      "practica_hoy": "Nombra «aquí» con un gesto: pies en el suelo o, si no es accesible, manos sobre el regazo. Una acción simple.",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0544",
       "frase": "Un monje preguntó: «¿Qué es la verdad última?» El maestro respondió: «Hoy hace frío».",
       "interpretacion": "La respuesta parece una evasiva, pero es exacta: hoy hace frío. La verdad empieza por lo que está ocurriendo.",
@@ -3198,92 +3090,11 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente); eco del motivo chan del frío/calor (洞山良价, Wudeng Huiyuan)"
     },
     {
-      "id": "TAO_0556",
-      "frase": "Un monje preguntó: «¿Dónde termina el camino?» El maestro respondió: «Donde empiezas».",
-      "interpretacion": "Cada final deja el pie puesto en un comienzo. El camino no termina: cambia de tramo.",
-      "practica_hoy": "Al concluir una tarea hoy, haz una pausa de 15 segundos para reconocer el cierre antes de pasar a la siguiente.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0557",
       "frase": "Un monje preguntó: «¿Qué es lo incorrecto?» El maestro respondió: «Separar».",
       "interpretacion": "Dividir ayuda a pensar, hasta que olvidamos que la línea la trazamos nosotros. Mucha confusión nace de tratar esa línea como un muro.",
       "practica_hoy": "Escribe un conflicto en forma de «yo contra…» y reescríbelo empezando por «entre nosotros ocurre que…».",
       "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0558",
-      "frase": "El maestro dejó la pregunta sin respuesta.",
-      "interpretacion": "Una pregunta abierta sigue trabajando dentro de quien la hizo. La respuesta rápida habría terminado con ella.",
-      "practica_hoy": "Deja sin resolver hoy una pregunta que no sea urgente. Escríbela y ciérrala en un cajón.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0559",
-      "frase": "El maestro dijo: «Cuando buscas sentido, ya lo perdiste».",
-      "interpretacion": "Preguntar por el sentido de cada cosa puede apartarte de ella. A veces el sentido se nota después, cuando ya estabas dentro.",
-      "practica_hoy": "La próxima vez que te preguntes «¿para qué?», vuelve 1 minuto a lo que estás haciendo y nótalo con los sentidos.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0561",
-      "frase": "La puerta que buscas abre hacia adentro porque nunca fue una puerta.",
-      "interpretacion": "El impulso de «encontrar la salida» suele ser una estrategia mental para evitar sentir. Cuando se ve la búsqueda como un evento interno, aparece otra opción: habitar la experiencia sin convertirla en un problema que hay que resolver.",
-      "practica_hoy": "Cuando surja urgencia por «arreglar» algo, nómbralo: «búsqueda». Respira 3 veces y vuelve a la tarea presente.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0562",
-      "frase": "Un monje preguntó algo esencial. El maestro cerró la puerta.",
-      "interpretacion": "La puerta cerrada devuelve al monje a sí mismo. Quizá parte de la respuesta no estaba en el maestro.",
-      "practica_hoy": "Antes de buscar una respuesta fuera hoy (en internet, en alguien), escribe lo que tú ya piensas sobre ello. Una frase.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0563",
-      "frase": "Un monje preguntó: «¿Qué es el error final?» El maestro respondió: «Creer que terminó».",
-      "interpretacion": "Dar algo por concluido puede dejar de alimentarlo. La práctica continúa porque quien la hace también cambia.",
-      "practica_hoy": "Retoma durante 5 minutos algo que dabas por aprendido y busca un detalle nuevo.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0564",
-      "frase": "Un monje preguntó: «¿Qué es lo esencial?» El maestro respondió: «Lo que no preguntas».",
-      "interpretacion": "La mente pregunta por lo que ya sabe nombrar. Lo más cercano suele quedar fuera de la pregunta.",
-      "practica_hoy": "Durante 2 minutos, deja de formular y solo registra: vista, sonido, tacto.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0565",
-      "frase": "Un monje preguntó: «¿Qué queda cuando no hay nada?» El maestro respondió: «Eso».",
-      "interpretacion": "El monje imagina la nada como un objeto y el maestro señala lo que sigue aquí. Cuando no buscas nada especial, algo permanece presente.",
-      "practica_hoy": "Durante 1 minuto deja de hacer y nota lo que sigue presente: sonido, respiración, peso del cuerpo.",
-      "categoria": "discernimiento_no_saber",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0566",
-      "frase": "La paciencia no acelera; sostiene.",
-      "interpretacion": "La paciencia es una capacidad de carga, no de velocidad. Permite continuidad cuando el resultado tarda.",
-      "practica_hoy": "Elige algo que tarda (una respuesta, un proceso) y define una acción pequeña para sostener la espera hoy.",
-      "categoria": "vinculos_limites",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
     },
@@ -3297,15 +3108,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente); tema de Dōgen (práctica-realización)"
     },
     {
-      "id": "TAO_0569",
-      "frase": "Un monje preguntó: «¿Qué es la práctica correcta?» El maestro respondió: «Esta».",
-      "interpretacion": "El monje busca la técnica perfecta y pasa por alto lo que está haciendo. La práctica correcta empieza en este gesto.",
-      "practica_hoy": "Elige una acción y hazla con atención completa por 90 segundos.",
-      "categoria": "accion_constancia",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0570",
       "frase": "El discípulo pidió una instrucción final. El maestro cerró los ojos.",
       "interpretacion": "A la petición de una última instrucción, el maestro responde cerrando los ojos. Hay momentos en que lo más claro que se puede ofrecer es un silencio atento.",
@@ -3313,15 +3115,6 @@ window.TAOISTA_DATASET = {
       "categoria": "presencia_atencion",
       "linaje": "zen",
       "nota_editorial": "Motivo de la tradición chan/zen (transmisión silenciosa)"
-    },
-    {
-      "id": "TAO_0571",
-      "frase": "El maestro dijo: «No añadas comentario».",
-      "interpretacion": "La experiencia ya está completa antes de que la narremos. El comentario puede ayudar, pero no siempre hace falta.",
-      "practica_hoy": "Por 60 segundos, observa sin narrar: solo sensaciones.",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
     },
     {
       "id": "TAO_0573",
@@ -3351,24 +3144,6 @@ window.TAOISTA_DATASET = {
       "nota_editorial": "Creación original (sin fuente)"
     },
     {
-      "id": "TAO_0576",
-      "frase": "Un monje guardó silencio. El maestro asintió.",
-      "interpretacion": "El monje no intenta demostrar lo que comprendió. El maestro asiente porque no falta ninguna palabra.",
-      "practica_hoy": "Di hoy una frase de aprecio y termina ahí, sin añadir «pero».",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0577",
-      "frase": "Un monje preguntó: «¿Qué es la mente?» El maestro guardó silencio.",
-      "interpretacion": "Definir la mente es usarla para atrapar a la propia mente. El silencio invita a notarla antes de explicarla.",
-      "practica_hoy": "Quédate 60 segundos notando pensamientos y sonidos sin definirlos.",
-      "categoria": "presencia_atencion",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
       "id": "TAO_0578",
       "frase": "Un monje preguntó: «¿Qué hago ahora?» El maestro respondió: «Nada pendiente».",
       "interpretacion": "La sensación de tener algo pendiente puede seguir incluso cuando nada urge. El maestro le quita al monje el peso de lo imaginario.",
@@ -3376,15 +3151,6 @@ window.TAOISTA_DATASET = {
       "categoria": "control_fluidez",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
-    },
-    {
-      "id": "TAO_0579",
-      "frase": "Un monje preguntó: «¿Qué debo hacer?» El maestro respondió: «Nada extra».",
-      "interpretacion": "Añadir esfuerzo a lo que ya está bien suele crear fricción. A veces la tarea consiste en hacer lo necesario y parar.",
-      "practica_hoy": "Haz una tarea breve y detente al terminarla, sin añadir mejoras.",
-      "categoria": "control_fluidez",
-      "linaje": "zen",
-      "nota_editorial": "Creación original (sin fuente); tema wu-wei"
     }
   ],
   "retiradas": [
@@ -3729,6 +3495,240 @@ window.TAOISTA_DATASET = {
       "categoria": "presencia_atencion",
       "linaje": "zen",
       "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0244",
+      "frase": "El tiempo bien usado reduce ansiedad futura.",
+      "interpretacion": "Parte de la inquietud por el futuro se alimenta de asuntos sin empezar. Una acción pequeña hoy le quita peso a mañana.",
+      "practica_hoy": "Dedica 5 minutos a algo que mañana agradecerás tener hecho.",
+      "categoria": "vinculos_limites",
+      "linaje": "contemporaneo",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0423",
+      "frase": "El maestro caminó sin decir nada.",
+      "interpretacion": "El maestro no explica el camino: lo recorre. Hay enseñanzas que se entienden mejor viendo caminar a alguien.",
+      "practica_hoy": "Camina 3 minutos sin audio y sin lectura: solo andar.",
+      "categoria": "accion_constancia",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0432",
+      "frase": "Un monje preguntó: «¿Qué debo recordar?» El maestro respondió: «Olvida».",
+      "interpretacion": "Demasiadas reglas en la cabeza estorban al gesto. Olvidar, aquí, es confiar en lo que ya se aprendió.",
+      "practica_hoy": "Elige una regla personal poco importante («siempre tengo que…») y déjala en pausa por hoy.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0463",
+      "frase": "Preguntaron por la verdad última. El maestro bebió agua.",
+      "interpretacion": "Ante la pregunta más alta, el maestro hace lo más simple: beber agua. La verdad no está lejos de los actos básicos; está en hacerlos del todo.",
+      "practica_hoy": "Bebe un vaso de agua despacio, notando temperatura y peso. Pregúntate: ¿qué gesto sencillo de mi día hago sin estar presente?",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Atribuido a Mazu Daoyi, sin localización textual"
+    },
+    {
+      "id": "TAO_0466",
+      "frase": "Un monje preguntó: «¿Cómo saber si avanzo?» El maestro respondió: «No lo sabrás».",
+      "interpretacion": "Mirar el progreso a cada paso interrumpe la marcha. Algunos cambios solo se ven cuando ya han ocurrido.",
+      "practica_hoy": "Haz tu práctica durante 5 minutos sin evaluarla. Al terminar, pasa a otra cosa.",
+      "categoria": "accion_constancia",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0468",
+      "frase": "Un monje preguntó: «¿Qué es avanzar?» El maestro respondió: «No retroceder».",
+      "interpretacion": "Hay días en que no perder terreno ya es avanzar. Mantener el mínimo conserva abierto el camino para mañana.",
+      "practica_hoy": "Mantén hoy un hábito mínimo (2 minutos) aunque no tengas ganas.",
+      "categoria": "accion_constancia",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0472",
+      "frase": "El maestro dijo: «No busques salida».",
+      "interpretacion": "Buscar la salida a cada minuto convierte cualquier lugar en una cárcel. Quedarse un momento permite ver dónde estás.",
+      "practica_hoy": "Quédate 30 segundos con una incomodidad leve y segura sin buscar distracción.",
+      "categoria": "control_fluidez",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0478",
+      "frase": "El maestro dijo: «Cuando entiendes, ya es tarde».",
+      "interpretacion": "La explicación llega después de haber vivido algo. Esperar a entenderlo todo puede dejarte fuera de la experiencia.",
+      "practica_hoy": "Haz primero un paso mínimo de algo que llevas tiempo analizando. Explícalo después, si hace falta.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0481",
+      "frase": "El maestro dijo: «No te equivoques de enemigo».",
+      "interpretacion": "A menudo peleamos con la interpretación y dejamos intacto el hecho. Distinguirlos permite dirigir la fuerza hacia donde sirve.",
+      "practica_hoy": "Escribe una molestia en dos líneas: «el hecho» y «lo que interpreto». Actúa sobre la primera.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0490",
+      "frase": "El maestro dijo: «No busques la verdad; deja de sostener opiniones».",
+      "interpretacion": "Una opinión defendida con fuerza puede ocupar el lugar de la pregunta. Aflojarla un poco deja entrar datos nuevos.",
+      "practica_hoy": "Convierte una opinión de hoy en una pregunta que puedas comprobar y escríbela.",
+      "categoria": "control_fluidez",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0541",
+      "frase": "Un monje preguntó algo profundo. El maestro preguntó: «¿Has comido?».",
+      "interpretacion": "La pregunta elevada tropieza con el estómago vacío. Atender lo básico también forma parte de la sabiduría.",
+      "practica_hoy": "Cuida una necesidad básica (comer/agua/sueño) antes de «resolver» lo demás.",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Variación de Zhaozhou; creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0543",
+      "frase": "Un monje preguntó: «¿Dónde empieza el camino?» El maestro respondió: «Aquí».",
+      "interpretacion": "No hay preparación previa para el contacto. La frase apunta a que el camino no se posterga.",
+      "practica_hoy": "Nombra «aquí» con un gesto: pies en el suelo o, si no es accesible, manos sobre el regazo. Una acción simple.",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0556",
+      "frase": "Un monje preguntó: «¿Dónde termina el camino?» El maestro respondió: «Donde empiezas».",
+      "interpretacion": "Cada final deja el pie puesto en un comienzo. El camino no termina: cambia de tramo.",
+      "practica_hoy": "Al concluir una tarea hoy, haz una pausa de 15 segundos para reconocer el cierre antes de pasar a la siguiente.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0558",
+      "frase": "El maestro dejó la pregunta sin respuesta.",
+      "interpretacion": "Una pregunta abierta sigue trabajando dentro de quien la hizo. La respuesta rápida habría terminado con ella.",
+      "practica_hoy": "Deja sin resolver hoy una pregunta que no sea urgente. Escríbela y ciérrala en un cajón.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0559",
+      "frase": "El maestro dijo: «Cuando buscas sentido, ya lo perdiste».",
+      "interpretacion": "Preguntar por el sentido de cada cosa puede apartarte de ella. A veces el sentido se nota después, cuando ya estabas dentro.",
+      "practica_hoy": "La próxima vez que te preguntes «¿para qué?», vuelve 1 minuto a lo que estás haciendo y nótalo con los sentidos.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0561",
+      "frase": "La puerta que buscas abre hacia adentro porque nunca fue una puerta.",
+      "interpretacion": "El impulso de «encontrar la salida» suele ser una estrategia mental para evitar sentir. Cuando se ve la búsqueda como un evento interno, aparece otra opción: habitar la experiencia sin convertirla en un problema que hay que resolver.",
+      "practica_hoy": "Cuando surja urgencia por «arreglar» algo, nómbralo: «búsqueda». Respira 3 veces y vuelve a la tarea presente.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0562",
+      "frase": "Un monje preguntó algo esencial. El maestro cerró la puerta.",
+      "interpretacion": "La puerta cerrada devuelve al monje a sí mismo. Quizá parte de la respuesta no estaba en el maestro.",
+      "practica_hoy": "Antes de buscar una respuesta fuera hoy (en internet, en alguien), escribe lo que tú ya piensas sobre ello. Una frase.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0563",
+      "frase": "Un monje preguntó: «¿Qué es el error final?» El maestro respondió: «Creer que terminó».",
+      "interpretacion": "Dar algo por concluido puede dejar de alimentarlo. La práctica continúa porque quien la hace también cambia.",
+      "practica_hoy": "Retoma durante 5 minutos algo que dabas por aprendido y busca un detalle nuevo.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0564",
+      "frase": "Un monje preguntó: «¿Qué es lo esencial?» El maestro respondió: «Lo que no preguntas».",
+      "interpretacion": "La mente pregunta por lo que ya sabe nombrar. Lo más cercano suele quedar fuera de la pregunta.",
+      "practica_hoy": "Durante 2 minutos, deja de formular y solo registra: vista, sonido, tacto.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0565",
+      "frase": "Un monje preguntó: «¿Qué queda cuando no hay nada?» El maestro respondió: «Eso».",
+      "interpretacion": "El monje imagina la nada como un objeto y el maestro señala lo que sigue aquí. Cuando no buscas nada especial, algo permanece presente.",
+      "practica_hoy": "Durante 1 minuto deja de hacer y nota lo que sigue presente: sonido, respiración, peso del cuerpo.",
+      "categoria": "discernimiento_no_saber",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0566",
+      "frase": "La paciencia no acelera; sostiene.",
+      "interpretacion": "La paciencia es una capacidad de carga, no de velocidad. Permite continuidad cuando el resultado tarda.",
+      "practica_hoy": "Elige algo que tarda (una respuesta, un proceso) y define una acción pequeña para sostener la espera hoy.",
+      "categoria": "vinculos_limites",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0569",
+      "frase": "Un monje preguntó: «¿Qué es la práctica correcta?» El maestro respondió: «Esta».",
+      "interpretacion": "El monje busca la técnica perfecta y pasa por alto lo que está haciendo. La práctica correcta empieza en este gesto.",
+      "practica_hoy": "Elige una acción y hazla con atención completa por 90 segundos.",
+      "categoria": "accion_constancia",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0571",
+      "frase": "El maestro dijo: «No añadas comentario».",
+      "interpretacion": "La experiencia ya está completa antes de que la narremos. El comentario puede ayudar, pero no siempre hace falta.",
+      "practica_hoy": "Por 60 segundos, observa sin narrar: solo sensaciones.",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0576",
+      "frase": "Un monje guardó silencio. El maestro asintió.",
+      "interpretacion": "El monje no intenta demostrar lo que comprendió. El maestro asiente porque no falta ninguna palabra.",
+      "practica_hoy": "Di hoy una frase de aprecio y termina ahí, sin añadir «pero».",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0577",
+      "frase": "Un monje preguntó: «¿Qué es la mente?» El maestro guardó silencio.",
+      "interpretacion": "Definir la mente es usarla para atrapar a la propia mente. El silencio invita a notarla antes de explicarla.",
+      "practica_hoy": "Quédate 60 segundos notando pensamientos y sonidos sin definirlos.",
+      "categoria": "presencia_atencion",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente)"
+    },
+    {
+      "id": "TAO_0579",
+      "frase": "Un monje preguntó: «¿Qué debo hacer?» El maestro respondió: «Nada extra».",
+      "interpretacion": "Añadir esfuerzo a lo que ya está bien suele crear fricción. A veces la tarea consiste en hacer lo necesario y parar.",
+      "practica_hoy": "Haz una tarea breve y detente al terminarla, sin añadir mejoras.",
+      "categoria": "control_fluidez",
+      "linaje": "zen",
+      "nota_editorial": "Creación original (sin fuente); tema wu-wei"
     }
   ]
 };

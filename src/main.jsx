@@ -1772,7 +1772,7 @@ function App() {
             <div className="info-actions">
               <button className="ghost-btn" onClick={addReminder}>Añadir al calendario</button>
             </div>
-            <div className="info-modal-version">Oráculo Taoísta v1.3.0</div>
+            <div className="info-modal-version">Oráculo Taoísta v1.4.0</div>
             <div className="support-section">
               <p>Si este oráculo te ha servido de guía, considera apoyar el mantenimiento de este espacio de calma.</p>
               <a href={import.meta.env.VITE_DONATION_URL || "https://buymeacoffee.com/herramente"} target="_blank" rel="noopener noreferrer" className="support-btn">
