@@ -372,7 +372,9 @@
       align-items: center;
       gap: var(--space-md);
       padding: 10px;
+      pointer-events: none; /* su caja llega más arriba que el botón y tapaba las acciones de la carta */
     }
+    .menu-main-btn { pointer-events: auto; }
 
     .menu-main-btn {
       width: 56px;
@@ -913,17 +915,6 @@
       animation: themeFlash 0.4s ease-out forwards;
     }
 
-    /* ===== MENU MAIN BUTTON ROTATION ===== */
-    .floating-menu-container.active .menu-main-btn svg {
-      transform: rotate(45deg);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .menu-main-btn svg {
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-
     /* ===== MEJORAS v1.3 ===== */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -1057,6 +1048,36 @@
     }
     .card-actions .btn-refresh { margin-top: 0; }
     .card-actions .ghost-btn { flex: 0 1 auto; }
+    .card-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-sm); flex: 1 1 100%; max-width: 420px; }
+    .card-actions .tool-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; min-height: 56px; padding: 6px 4px; font-size: 0.8rem;
+    }
+    .tool-btn.is-fav svg { color: var(--accent-red-text); }
+    .welcome {
+      margin: 0 auto; max-width: 34ch; text-align: center; text-wrap: balance;
+      font-size: 0.95rem; line-height: 1.5; color: var(--ink-secondary);
+    }
+    .toast-action {
+      flex: none; min-height: 44px; margin: -8px -14px -8px 4px; padding: 0 14px; border: none; border-radius: 999px;
+      background: none; color: var(--accent-text); font: 600 0.88rem var(--font-base); cursor: pointer;
+    }
+    .notes-list { width: 100%; max-width: 900px; margin: 0 auto; box-sizing: border-box; }
+    .notes-text { font-size: 0.95rem; line-height: 1.5; color: var(--ink-primary); white-space: pre-line; overflow-wrap: anywhere; }
+    .codex-list:focus { outline: none; }
+    .codex-backup {
+      box-sizing: border-box; width: 100%; max-width: 900px; margin: var(--space-xl) auto 0;
+      padding-top: var(--space-md); border-top: var(--border-thin);
+    }
+    .codex-backup h3 { margin: 0 0 var(--space-xs); font: 500 1.2rem var(--font-ritual); color: var(--ink-primary); }
+    .codex-backup p { margin: 0 0 var(--space-md); font-size: 0.88rem; line-height: 1.5; color: var(--ink-secondary); }
+    .reminder-title:focus { outline: none; }
+    .reminder-label { display: flex; align-items: center; gap: var(--space-sm); font-size: 0.9rem; color: var(--ink-secondary); }
+    .reminder-time {
+      min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: var(--radius-panel);
+      background: var(--bg-secondary); border: var(--border-thin); color: var(--ink-primary); font: 400 1rem var(--font-base);
+    }
+    [data-theme="dark"] .reminder-time { color-scheme: dark; }
     .card-note, .followup {
       background: var(--glass-bg); border: var(--border-thin); border-radius: var(--radius-panel);
       padding: var(--space-md); margin-top: var(--space-sm);
@@ -1183,11 +1204,12 @@
     /* Teléfono en horizontal: seis opciones no caben en una columna */
     @media (max-height: 430px) {
       .floating-menu-container { align-items: flex-end; }
-      .menu-options { display: grid; grid-template-columns: repeat(2, auto); column-gap: 124px; row-gap: 12px; }
+      .menu-options { display: grid; grid-template-columns: repeat(2, auto); column-gap: 152px; row-gap: 12px; }
     }
     .reveal-hint { text-wrap: balance; }
     @media (max-width: 360px) {
       .pc-card .pc-wisdom-category { letter-spacing: 0.12em; }
+      .codex-tabs .chip-btn { padding: 0 12px; white-space: nowrap; }
     }
   </style>
 </head>

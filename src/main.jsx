@@ -98,10 +98,11 @@ const downloadBlob = (blob, filename) => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-const buildReminderICS = () => {
+const buildReminderICS = (time) => {
+  const [hh, mm] = time.split(':').map(Number);
   const pad = n => String(n).padStart(2, '0');
   const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0, 0);
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hh, mm, 0);
   const stamp = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   return [
     'BEGIN:VCALENDAR',
@@ -806,6 +807,37 @@ const DaysView = ({ history, notes, deck, month, setMonth, onOpen }) => {
   );
 };
 
+/* --- NOTAS --- */
+// Todas las notas, también las de cartas exploradas que no están guardadas ni en el historial.
+const NotesView = ({ notes, deck, onOpen }) => {
+  const byId = useMemo(() => new Map(deck.map(c => [c.id, c])), [deck]);
+  const items = Object.entries(notes)
+    .filter(([id, n]) => byId.has(id) && n?.text)
+    .sort(([, a], [, b]) => String(b.updated ?? '').localeCompare(String(a.updated ?? '')));
+  if (items.length === 0) {
+    return <p className="codex-no-results">Aún no tienes notas. Toca «Nota» debajo de una carta para escribir la primera.</p>;
+  }
+  return (
+    <ul className="days-list notes-list" onClick={(e) => e.stopPropagation()}>
+      {items.map(([id, n]) => {
+        const c = byId.get(id);
+        const d = n.updated ? new Date(n.updated) : null;
+        return (
+          <li key={id}>
+            <button className="codex-item-main" onClick={() => onOpen(c)}>
+              <span className="codex-item-cat">
+                {d && !Number.isNaN(d.getTime()) ? `${d.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' })} · ` : ''}{categoryLabel(c.categoria)}
+              </span>
+              <span className="notes-text">{n.text.length > 240 ? `${n.text.slice(0, 240).trimEnd()}…` : n.text}</span>
+              <span className="codex-item-frase">“{c.frase}”</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+
 /* --- NOTA PERSONAL --- */
 const NoteEditor = ({ cardId, initial, onSave, label, autoFocus = false }) => {
   const [text, setText] = useState(initial ?? '');
@@ -980,7 +1012,6 @@ function App() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(window.matchMedia('(display-mode: standalone)').matches);
   const [toasts, setToasts] = useState([]);
-  const [cupPulse, setCupPulse] = useState(false);
   const [cardExiting, setCardExiting] = useState(false);
   const [exitDir, setExitDir] = useState('left');
   const [favBurst, setFavBurst] = useState(false);
@@ -995,7 +1026,13 @@ function App() {
   const [codexTab, setCodexTab] = useState('saved');
   const [histMonth, setHistMonth] = useState(() => localDateKey().slice(0, 7));
   const [codexCat, setCodexCat] = useState('all');
+  const [reminderTime, setReminderTime] = useState(() => {
+    const t = readStorage('oraculoqi_reminder', '09:00');
+    return /^\d{2}:\d{2}$/.test(t) ? t : '09:00';
+  });
   const fileInputRef = useRef(null);
+  const reminderRef = useRef(null);
+  const openAtReminder = useRef(false);
   const reduceMotion = useMemo(prefersReducedMotion, []);
   const cardRef = useRef(null);
   const touchStartX = useRef(null);
@@ -1010,10 +1047,10 @@ function App() {
     };
   }, []);
 
-  const showToast = useCallback((msg) => {
+  const showToast = useCallback((msg, action = null) => {
     const id = Math.random().toString(36).substring(2, 9);
-    const ms = Math.max(4000, msg.length * 90);
-    setToasts(prev => [...prev, { id, msg, ms }].slice(-2));
+    const ms = Math.max(action ? 8000 : 4000, msg.length * 90);
+    setToasts(prev => [...prev, { id, msg, ms, action }].slice(-2));
     // Más tiempo para mensajes largos (WCAG 2.2.1: el usuario debe poder leerlos).
     setTimeout(() => {
       if (mountedRef.current) {
@@ -1024,17 +1061,12 @@ function App() {
 
   useEffect(() => {
     window.showAppUpdateToast = () => {
-      showToast("Nueva versión disponible. Por favor recarga para aplicar ✧");
+      showToast("Hay una versión nueva", { label: 'Actualizar', run: () => window.location.reload() });
     };
     return () => {
       delete window.showAppUpdateToast;
     };
   }, [showToast]);
-
-  const pulseCup = useCallback(() => {
-    setCupPulse(true);
-    setTimeout(() => setCupPulse(false), 800);
-  }, []);
 
   useEffect(() => {
     if (window.TAOISTA_DATASET) {
@@ -1089,7 +1121,7 @@ function App() {
     const changed = removed > 0 || next.some((c, i) => JSON.stringify(c) !== JSON.stringify(favorites[i]));
     if (changed) setFavorites(next);
     if (removed > 0) {
-      showToast(`${removed} ${removed === 1 ? 'sabiduría' : 'sabidurías'} del catálogo anterior ya no existe${removed === 1 ? '' : 'n'} y se retiró de tu Codex`);
+      showToast(`${removed} ${removed === 1 ? 'carta' : 'cartas'} del catálogo anterior ya no existe${removed === 1 ? '' : 'n'} y se ${removed === 1 ? 'retiró' : 'retiraron'} de tu Codex`);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -1164,8 +1196,42 @@ function App() {
     }
   }, [card, cardVisible, showCodex, showInfo]);
 
+  // Atrás (gesto o botón del teléfono) cierra primero la ventana o el menú abierto, no la app.
+  const overlayOpen = showCodex || showInfo || menuOpen;
+  const overlayPushed = useRef(false);
+  const ownBacks = useRef(0);
+  useEffect(() => {
+    if (overlayOpen && !overlayPushed.current) {
+      overlayPushed.current = true;
+      if (ownBacks.current === 0) window.history.pushState({ overlay: true }, '');
+    } else if (!overlayOpen && overlayPushed.current) {
+      overlayPushed.current = false;
+      if (ownBacks.current === 0) {
+        ownBacks.current = 1;
+        window.history.back();
+      }
+    }
+  }, [overlayOpen]);
+  useEffect(() => {
+    const onPop = () => {
+      if (ownBacks.current > 0) { // retroceso propio al cerrar con la interfaz
+        ownBacks.current = 0;
+        if (overlayPushed.current) window.history.pushState({ overlay: true }, ''); // se reabrió entretanto
+        return;
+      }
+      if (!overlayPushed.current) return;
+      overlayPushed.current = false;
+      setShowCodex(false);
+      setShowInfo(false);
+      setMenuOpen(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   const lastActiveElement = useRef(null);
   const codexRef = useRef(null);
+  const codexListRef = useRef(null);
   const infoRef = useRef(null);
 
   useEffect(() => {
@@ -1174,6 +1240,12 @@ function App() {
       document.documentElement.classList.add('modal-open');
       setTimeout(() => {
         const modal = showCodex ? codexRef.current : infoRef.current;
+        if (openAtReminder.current && reminderRef.current) {
+          openAtReminder.current = false;
+          reminderRef.current.scrollIntoView({ block: 'start' });
+          reminderRef.current.focus({ preventScroll: true });
+          return;
+        }
         if (modal) {
           const closeBtn = modal.querySelector('.close-btn');
           if (closeBtn) closeBtn.focus();
@@ -1201,7 +1273,9 @@ function App() {
       if (e.key === 'Tab') {
         const modal = (showCodex && codexRef.current) || (showInfo && infoRef.current);
         if (!modal) return;
-        const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        // Incluye «Deshacer», que vive fuera del diálogo.
+        const focusableElements = [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]'), ...document.querySelectorAll('.toast-action')]
+          .filter(el => el.tabIndex >= 0 && !el.disabled);
         if (focusableElements.length === 0) return;
         const first = focusableElements[0];
         const last = focusableElements[focusableElements.length - 1];
@@ -1256,17 +1330,16 @@ function App() {
     const exists = favorites.some(x => x.id === card.id);
     if (exists) {
       haptic('light');
-      showToast("Sabiduría retirada del Codex");
+      showToast("Carta quitada de tu Codex");
       setFavorites(f => f.filter(x => x.id !== card.id));
     } else {
       haptic('success');
       setFavBurst(true);
       setTimeout(() => setFavBurst(false), 700);
-      showToast("Sabiduría guardada en tu Codex 📖");
-      pulseCup();
+      showToast("Carta guardada en tu Codex");
       setFavorites(f => [...f, card]);
     }
-  }, [card, favorites, showToast, pulseCup]);
+  }, [card, favorites, showToast]);
 
   const refreshCard = useCallback((dir = 'left') => {
     if (!window.TAOISTA_DATASET) return;
@@ -1333,16 +1406,14 @@ function App() {
 
       if (navigator.canShare && navigator.canShare(data)) {
         await navigator.share(data);
-        showToast("¡Sincronía compartida con éxito! ✧");
-        pulseCup();
+        showToast("Carta compartida");
       } else {
         const link = document.createElement('a');
         link.download = 'oraculo-taoista.png';
         link.href = URL.createObjectURL(blob);
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-        showToast("Imagen descargada con éxito ✧");
-        pulseCup();
+        showToast("Imagen descargada");
       }
 
     } catch (e) {
@@ -1356,25 +1427,33 @@ function App() {
       try {
         if (navigator.share) {
           await navigator.share(dataText);
-          showToast("Sincronía compartida (texto) ✧");
-          pulseCup();
+          showToast("Texto compartido");
         } else {
           await navigator.clipboard.writeText(`${dataText.text}\n${dataText.url}`);
-          showToast("No se pudo generar la imagen, pero el texto se ha copiado al portapapeles ✧");
-          pulseCup();
+          showToast("No se pudo generar la imagen. Copiamos el texto al portapapeles");
         }
       } catch (err) {
         if (err?.name === 'AbortError') return;
         console.error(err);
-        showToast("Error al compartir sincronía");
+        showToast("No se pudo compartir. Inténtalo de nuevo");
       }
     }
-  }, [card, showToast, pulseCup]);
+  }, [card, showToast]);
 
   const removeFavorite = useCallback((id) => {
+    const index = favorites.findIndex(x => x.id === id);
+    if (index < 0) return;
+    const removed = favorites[index];
     setFavorites(f => f.filter(x => x.id !== id));
-    showToast("Sabiduría retirada del Codex");
-  }, [showToast]);
+    showToast("Carta quitada de tu Codex", {
+      label: 'Deshacer',
+      run: () => {
+        setFavorites(f => f.some(x => x.id === id) ? f : [...f.slice(0, index), removed, ...f.slice(index)]);
+        codexListRef.current?.focus({ preventScroll: true });
+      }
+    });
+    codexListRef.current?.focus({ preventScroll: true }); // el botón pulsado ya no existe
+  }, [favorites, showToast]);
 
   const exportFavorites = useCallback(() => {
     const payload = {
@@ -1386,7 +1465,7 @@ function App() {
       history
     };
     downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), `codex-oraculo-${localDateKey()}.json`);
-    showToast("Respaldo del Codex descargado ✧");
+    showToast("Respaldo descargado");
   }, [favorites, notes, history, showToast]);
 
   const importFavorites = useCallback(async (e) => {
@@ -1424,7 +1503,7 @@ function App() {
           return next;
         });
       }
-      showToast(`Codex restaurado: ${found.length} ${found.length === 1 ? 'sabiduría' : 'sabidurías'} y ${inNotes.length} ${inNotes.length === 1 ? 'nota' : 'notas'} ✧`);
+      showToast(`Codex restaurado: ${found.length} ${found.length === 1 ? 'carta' : 'cartas'} y ${inNotes.length} ${inNotes.length === 1 ? 'nota' : 'notas'}`);
     } catch (err) {
       console.error(err);
       showToast("No se pudo leer ese respaldo");
@@ -1432,9 +1511,10 @@ function App() {
   }, [showToast]);
 
   const addReminder = useCallback(() => {
-    downloadBlob(new Blob([buildReminderICS()], { type: 'text/calendar;charset=utf-8' }), 'oraculo-recordatorio.ics');
-    showToast("Ábrelo para añadir el recordatorio diario (9:00) a tu calendario ✧");
-  }, [showToast]);
+    downloadBlob(new Blob([buildReminderICS(reminderTime)], { type: 'text/calendar;charset=utf-8' }), 'oraculo-recordatorio.ics');
+    writeStorage('oraculoqi_reminder', reminderTime);
+    showToast(`Abre el archivo para añadir el aviso de las ${reminderTime} a tu calendario`);
+  }, [showToast, reminderTime]);
 
   const categories = useMemo(
     () => [...new Set(favorites.map(f => f.categoria))].sort(),
@@ -1525,6 +1605,7 @@ function App() {
   );
 
   const isFav = favorites.some(f => f.id === card.id);
+  const hasData = favorites.length > 0 || Object.keys(notes).length > 0 || Object.keys(history).length > 0;
 
   return (
     <div className="app-container">
@@ -1560,6 +1641,10 @@ function App() {
           </section>
         )}
 
+        {!cardVisible && Object.keys(history).length === 0 && (
+          <p className="welcome">Cada día, una carta: una frase para pensar, una lectura breve y algo pequeño para hacer hoy.</p>
+        )}
+
         <div className="card-stage">
           {!cardVisible ? (
             <div 
@@ -1583,14 +1668,26 @@ function App() {
               <WisdomCard card={card} ref={cardRef} />
               
               <div className="card-actions">
-                <button
-                  className="ghost-btn note-toggle"
-                  aria-expanded={noteOpen}
-                  aria-controls="card-note"
-                  onClick={() => setNoteOpen(o => !o)}
-                >
-                  ✎ {notes[card.id]?.text ? 'Tu nota' : 'Escribir una nota'}
-                </button>
+                <div className="card-tools">
+                  <button className={`ghost-btn tool-btn${isFav ? ' is-fav' : ''}`} aria-pressed={isFav} onClick={toggleFavorite}>
+                    <HeartBurst active={favBurst} />
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+                    {isFav ? 'Guardada' : 'Guardar'}
+                  </button>
+                  <button className="ghost-btn tool-btn" onClick={shareCard}>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
+                    Compartir
+                  </button>
+                  <button
+                    className="ghost-btn tool-btn note-toggle"
+                    aria-expanded={noteOpen}
+                    aria-controls="card-note"
+                    onClick={() => setNoteOpen(o => !o)}
+                  >
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+                    {notes[card.id]?.text ? 'Tu nota' : 'Nota'}
+                  </button>
+                </div>
                 {dailyCard && card.id !== dailyCard.id ? (
                   <button className="btn-refresh" onClick={backToToday}>Volver a la carta de hoy</button>
                 ) : null}
@@ -1611,23 +1708,20 @@ function App() {
       <div className={`floating-menu-container ${menuOpen ? 'active' : ''}`}>
         <button 
           className="menu-main-btn" 
-          onClick={() => setMenuOpen(!menuOpen)} 
+          onClick={() => setMenuOpen(o => !o)} 
           aria-expanded={menuOpen} 
           aria-controls="menu-options" 
           aria-label="Menú de acciones" 
           title="Menú"
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14" /></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
         </button>
         <div className="menu-options" id="menu-options">
-          <div style={{ position: 'relative' }}>
-            <HeartBurst active={favBurst} />
-            <button className={`menu-opt-btn ${isFav ? 'is-fav' : ''}`} onClick={toggleFavorite} title="Favorito" aria-label={isFav ? "Quitar de favoritos" : "Guardar en favoritos"} aria-pressed={isFav} disabled={!cardVisible} tabIndex={menuOpen ? 0 : -1}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
-            </button>
-          </div>
-          <button className="menu-opt-btn" onClick={shareCard} title="Compartir" aria-label="Compartir carta" disabled={!cardVisible} tabIndex={menuOpen ? 0 : -1}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" /></svg>
+          <button className="menu-opt-btn" onClick={() => { setMenuOpen(false); setShowCodex(true); }} title="Codex" aria-label="Abrir codex" tabIndex={menuOpen ? 0 : -1}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16.5a2.5 2.5 0 0 0-2.5-2.5H6.5A2.5 2.5 0 0 0 4 19.5z" /></svg>
+          </button>
+          <button className="menu-opt-btn" onClick={() => { openAtReminder.current = true; setMenuOpen(false); setShowInfo(true); }} title="Recordatorio" aria-label="Recordatorio diario" tabIndex={menuOpen ? 0 : -1}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.7 21a2 2 0 0 1-3.4 0" /></svg>
           </button>
           <button className="menu-opt-btn" onClick={cycleTheme} title="Tema" aria-label={`Cambiar tema (actual: ${theme === 'dark' ? 'oscuro' : theme === 'light' ? 'claro' : 'sumi-e'})`} tabIndex={menuOpen ? 0 : -1}>
             {theme === 'dark' && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>}
@@ -1639,13 +1733,10 @@ function App() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
           </button>
           )}
-          <button className="menu-opt-btn" onClick={() => { setMenuOpen(false); setShowCodex(true); }} title="Codex" aria-label="Abrir codex" tabIndex={menuOpen ? 0 : -1}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16.5a2.5 2.5 0 0 0-2.5-2.5H6.5A2.5 2.5 0 0 0 4 19.5z" /></svg>
-          </button>
           <button className="menu-opt-btn" onClick={() => { setMenuOpen(false); setShowInfo(true); }} title="Info" aria-label="Ver información" tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
           </button>
-          <button className={`menu-opt-btn ${cupPulse ? 'donation-pulse' : ''}`} onClick={openDonation} title="Apoyar" aria-label="Donar" tabIndex={menuOpen ? 0 : -1}>
+          <button className="menu-opt-btn" onClick={openDonation} title="Apoyar" aria-label="Donar" tabIndex={menuOpen ? 0 : -1}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
           </button>
         </div>
@@ -1660,6 +1751,7 @@ function App() {
           </header>
           <div className="codex-tabs" role="group" aria-label="Vista del Codex" onClick={(e) => e.stopPropagation()}>
             <button className="chip-btn" aria-pressed={codexTab === 'saved'} onClick={() => setCodexTab('saved')}>Guardadas</button>
+            <button className="chip-btn" aria-pressed={codexTab === 'notes'} onClick={() => setCodexTab('notes')}>Notas</button>
             <button className="chip-btn" aria-pressed={codexTab === 'days'} onClick={() => setCodexTab('days')}>Tus días</button>
           </div>
           {codexTab === 'days' ? (
@@ -1671,6 +1763,8 @@ function App() {
               setMonth={setHistMonth}
               onOpen={openCard}
             />
+          ) : codexTab === 'notes' ? (
+            <NotesView notes={notes} deck={allCards()} onOpen={openCard} />
           ) : (
           <>
           {favorites.length > 0 && (
@@ -1696,14 +1790,9 @@ function App() {
                   ))}
                 </div>
               )}
-              <div className="codex-tools-row">
-                <button className="ghost-btn" onClick={exportFavorites}>Descargar respaldo</button>
-                <button className="ghost-btn" onClick={() => fileInputRef.current?.click()}>Restaurar respaldo</button>
-              </div>
             </div>
           )}
-          <input ref={fileInputRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={importFavorites} />
-          <div className="codex-list" onClick={(e) => e.stopPropagation()}>
+          <div className="codex-list" ref={codexListRef} tabIndex={-1} aria-label="Cartas guardadas" role="group" onClick={(e) => e.stopPropagation()}>
             {favorites.length === 0 ? (
               <div className="codex-empty-state">
                 <svg className="codex-empty-icon" width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1712,16 +1801,13 @@ function App() {
                   <circle cx="36" cy="39" r="3.5" fill="currentColor" opacity="0.4"/>
                 </svg>
                 <h3 className="codex-empty-title">Tu Codex aguarda</h3>
-                <p className="codex-empty-desc">Cuando una sincronía resuene contigo, guárdala pulsando el corazón en el menú flotante.</p>
+                <p className="codex-empty-desc">Cuando una sincronía resuene contigo, toca «Guardar» debajo de la carta.</p>
                 <button className="codex-empty-cta" onClick={() => setShowCodex(false)}>
                   Buscar mi primera sincronía
                 </button>
-                <button className="ghost-btn" style={{ marginTop: 'var(--space-md)' }} onClick={() => fileInputRef.current?.click()}>
-                  Restaurar un respaldo
-                </button>
               </div>
             ) : visibleFavorites.length === 0 ? (
-              <p className="codex-no-results">Ninguna sabiduría coincide con tu búsqueda.</p>
+              <p className="codex-no-results">Ninguna carta coincide con tu búsqueda.</p>
             ) : (
               visibleFavorites.map(f => (
                 <div key={f.id} className="codex-item">
@@ -1740,6 +1826,15 @@ function App() {
           </div>
           </>
           )}
+          <section className="codex-backup" aria-labelledby="backup-title" onClick={(e) => e.stopPropagation()}>
+            <h3 id="backup-title">Respaldo</h3>
+            <p>Tus cartas, notas y días se guardan solo en este dispositivo. Si borras los datos del navegador, se pierden.</p>
+            <div className="codex-tools-row">
+              {hasData && <button className="ghost-btn" onClick={exportFavorites}>Descargar respaldo</button>}
+              <button className="ghost-btn" onClick={() => fileInputRef.current?.click()}>Restaurar respaldo</button>
+            </div>
+            <input ref={fileInputRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={importFavorites} />
+          </section>
         </div>
       )}
 
@@ -1766,9 +1861,13 @@ function App() {
             <p>Las invitaciones son ejercicios breves de reflexión. Adáptalas o déjalas pasar si hoy no te sirven. No sustituyen la atención médica ni psicológica; si el malestar es intenso o persiste, busca ayuda profesional.</p>
             <h3>Contacto</h3>
             <p>Contacto y sugerencias: <a href="mailto:miniappsminisoluciones@gmail.com" style={{color: 'var(--accent-text)'}}>miniapps<wbr />minisoluciones<wbr />@gmail.com</a></p>
-            <h3>Recordatorio diario</h3>
-            <p>Añade un aviso a las 9:00 en tu calendario. Al tocarlo se abre directamente tu sincronía del día.</p>
+            <h3 ref={reminderRef} tabIndex={-1} className="reminder-title">Recordatorio diario</h3>
+            <p>Elige una hora y añade el aviso a tu calendario. Al tocarlo se abre tu carta del día.</p>
             <div className="info-actions">
+              <label className="reminder-label">
+                Hora
+                <input type="time" className="reminder-time" value={reminderTime} onChange={(e) => { if (e.target.value) setReminderTime(e.target.value.slice(0, 5)); }} />
+              </label>
               <button className="ghost-btn" onClick={addReminder}>Añadir al calendario</button>
             </div>
             <div className="info-modal-version">Oráculo Taoísta v1.4.0</div>
@@ -1789,6 +1888,9 @@ function App() {
           <div key={t.id} className="toast-notification" style={{ '--toast-ms': `${t.ms}ms` }}>
             <span aria-hidden="true">✧</span>
             <span>{t.msg}</span>
+            {t.action && (
+              <button className="toast-action" onClick={() => { t.action.run(); setToasts(prev => prev.filter(x => x.id !== t.id)); }}>{t.action.label}</button>
+            )}
           </div>
         ))}
       </div>
