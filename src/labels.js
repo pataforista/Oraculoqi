@@ -1,15 +1,17 @@
 // Etiquetas visibles: los identificadores de categoría son slugs sin tildes.
 const CATEGORY_LABELS = {
-  accion_comprometida: 'Acción comprometida', aceptacion: 'Aceptación', asimetria: 'Asimetría',
-  atencion: 'Atención', autorregulacion: 'Autorregulación', compasion: 'Compasión',
-  comunicacion: 'Comunicación', defusion: 'Defusión', dialogo_interno: 'Diálogo interno',
-  discriminacion: 'Discriminación', eleccion: 'Elección', energia: 'Energía',
-  evitacion_experiencial: 'Evitación experiencial', experiencia_directa: 'Experiencia directa',
-  habitos: 'Hábitos', lenguaje_y_realidad: 'Lenguaje y realidad', limites: 'Límites',
-  momento_presente: 'Momento presente', no_dualidad: 'No dualidad', no_saber: 'No saber',
-  ontologia: 'Ontología', practica: 'Práctica', priorizacion: 'Priorización',
-  regulacion: 'Regulación', relacion_consigo: 'Relación consigo', saturacion: 'Saturación',
-  wu_wei: 'Wu wei', yo_contexto: 'Yo como contexto'
+  presencia_atencion: 'Presencia y atención',
+  aceptacion_malestar: 'Aceptación y malestar',
+  mente_lenguaje: 'Mente y lenguaje',
+  observador: 'El observador',
+  valores_direccion: 'Valores y dirección',
+  accion_constancia: 'Acción y constancia',
+  regulacion_autocuidado: 'Regulación y autocuidado',
+  control_fluidez: 'Control y fluidez',
+  apego_impermanencia: 'Apego e impermanencia',
+  discernimiento_no_saber: 'Discernimiento y no saber',
+  humildad_ego: 'Humildad y ego',
+  vinculos_limites: 'Vínculos y límites'
 };
 
 export const categoryLabel = (slug) => {

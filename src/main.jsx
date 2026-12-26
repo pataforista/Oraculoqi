@@ -66,6 +66,9 @@ const readHistory = () => {
 // Notas personales: id de carta -> { text, updated }. Solo en este dispositivo.
 const readNotes = () => readObject('oraculoqi_notes');
 
+// Cartas retiradas del sorteo: siguen disponibles para guardadas, notas e historial.
+const allCards = () => [...(window.TAOISTA_DATASET?.cards ?? []), ...(window.TAOISTA_DATASET?.retiradas ?? [])];
+
 const dailyCardFor = (deck, dateKey) => {
   let hash = 0;
   for (let i = 0; i < dateKey.length; i++) hash = ((hash << 5) - hash) + dateKey.charCodeAt(i);
@@ -1036,10 +1039,11 @@ function App() {
   useEffect(() => {
     if (window.TAOISTA_DATASET) {
       const deck = window.TAOISTA_DATASET.cards, today = day;
-      const daily = dailyCardFor(deck, today);
+      // Si la carta de hoy ya se desveló, se mantiene aunque el mazo cambie de tamaño.
+      const daily = (history[today] && allCards().find(c => c.id === history[today])) || dailyCardFor(deck, today);
       setDailyCard(daily);
       setCard(daily);
-      setFollowUp(findFollowUp(history, notes, deck, today, readStorage('oraculoqi_followup_seen', '')));
+      setFollowUp(findFollowUp(history, notes, allCards(), today, readStorage('oraculoqi_followup_seen', '')));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [day]);
@@ -1077,8 +1081,8 @@ function App() {
   // El dataset se depura entre versiones: sincroniza el Codex guardado con el catálogo vigente
   // (texto actualizado y retiro de cartas que ya no existen).
   useEffect(() => {
-    const deck = window.TAOISTA_DATASET?.cards;
-    if (!deck) return;
+    if (!window.TAOISTA_DATASET) return;
+    const deck = allCards();
     const byId = new Map(deck.map(c => [c.id, c]));
     const next = favorites.filter(f => byId.has(f.id)).map(f => byId.get(f.id));
     const removed = favorites.length - next.length;
@@ -1392,7 +1396,7 @@ function App() {
     try {
       const data = JSON.parse(await file.text());
       const ids = Array.isArray(data?.favorites) ? data.favorites.map(x => x?.id).filter(Boolean) : [];
-      const deck = window.TAOISTA_DATASET?.cards ?? [];
+      const deck = allCards();
       const byId = new Map(deck.map(c => [c.id, c]));
       const found = ids.map(id => byId.get(id)).filter(Boolean);
       const inNotes = data?.notes && typeof data.notes === 'object' ? Object.entries(data.notes)
@@ -1663,7 +1667,7 @@ function App() {
             <DaysView
               history={history}
               notes={notes}
-              deck={window.TAOISTA_DATASET?.cards ?? []}
+              deck={allCards()}
               month={histMonth}
               setMonth={setHistMonth}
               onOpen={openCard}
@@ -1724,7 +1728,7 @@ function App() {
                 <div key={f.id} className="codex-item">
                   <button
                     className="codex-item-main"
-                    onClick={() => openCard(window.TAOISTA_DATASET?.cards.find(c => c.id === f.id) ?? f)}
+                    onClick={() => openCard(allCards().find(c => c.id === f.id) ?? f)}
                   >
                     <span className="codex-item-cat">{categoryLabel(f.categoria)}</span>
                     <span className="codex-item-frase">“{f.frase}”</span>
